@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>地图 · Atlas Maps — 山河路网，一眼明澈</title>
+  <meta name="description" content="地图 Atlas Maps：面向 Android 原生打造的 iOS 26 风格苹果地图应用。AGSL 液态玻璃光学折射、Android 16 导航实时活动、GPU 硬件纹理多线程瓦片引擎、高德实时路况、5 模式多路线规划与中文逐向语音导航。" />
+  <link rel="icon" type="image/svg+xml" href="images/icon.svg" />
+  <link rel="stylesheet" href="style.css?v=1.1.0" />
+</head>
+<body data-mode="explore">
+  <canvas id="map-canvas" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <!-- 顶部悬浮液态玻璃导航 -->
+    <div class="nav-wrap">
+      <nav class="nav-pill" aria-label="主导航">
+        <a class="brand" href="#top">
+          <img src="images/icon.svg" alt="地图图标" />
+          <span>地图 <small>Atlas Maps</small></span>
+        </a>
+
+        <div class="mode-switcher" role="group" aria-label="切换页面地图风格">
+          <button class="mode-btn active" data-mode="explore" type="button">🗺️ 探索</button>
+          <button class="mode-btn" data-mode="driving" type="button">🚗 驾车</button>
+          <button class="mode-btn" data-mode="transit" type="button">🚇 公交</button>
+          <button class="mode-btn" data-mode="satellite" type="button">🛰️ 卫星</button>
+        </div>
+
+        <div class="nav-right">
+          <div class="nav-links">
+            <a href="#features">特性</a>
+            <a href="#live">实时活动</a>
+            <a href="#gallery">画面</a>
+            <a href="#architecture">引擎</a>
+            <a href="#support">赞赏</a>
+          </div>
+          <a class="btn-dl-sm" href="https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk">下载 v1.1.0</a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- HERO -->
+    <header class="hero" id="top">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <!-- 移动端模式切换 -->
+            <div class="mode-switcher mobile-modes" role="group" aria-label="切换地图风格">
+              <button class="mode-btn active" data-mode="explore" type="button">🗺️ 探索</button>
+              <button class="mode-btn" data-mode="driving" type="button">🚗 驾车</button>
+              <button class="mode-btn" data-mode="transit" type="button">🚇 公交</button>
+              <button class="mode-btn" data-mode="satellite" type="button">🛰️ 卫星</button>
+            </div>
+
+            <div class="hero-badge">
+              <span class="pulse-dot"></span>
+              <span id="hero-mode-label">iOS 26 液态玻璃 · Android 16 原生实时活动 · GPU 多线程引擎</span>
+            </div>
+
+            <h1 class="hero-title">山河路网，<br/>一眼明澈。</h1>
+
+            <p class="hero-desc">
+              把 iOS 26 苹果地图的晶莹液态玻璃折射、果冻弹簧手感、4 大地图视图、实时路况彩段、5 模式多路线与中文逐向语音导航原汁原味带到 Android。更原生接入 <strong>Android 16 实时活动（Live Updates）</strong> 与 <strong>GPU 硬件纹理多线程流水线</strong>，零广告、免密钥开箱即用。
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn-primary" href="https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12m0 0l-5-5m5 5l5-5M5 20h14"/>
+                </svg>
+                <span>立即下载 APK · v1.1.0</span>
+              </a>
+              <a class="btn-glass" href="#gallery">浏览真机画面</a>
+              <a class="btn-glass" href="https://github.com/cndichengyu/atlas-maps/releases" target="_blank" rel="noopener">全部版本</a>
+            </div>
+
+            <div class="hero-specs">
+              <span>Android 8.0+ 适配</span>
+              <span>Android 13+ AGSL 实时折射</span>
+              <span>Android 16 实时活动药丸</span>
+              <span>18.5 MB 原生 Kotlin</span>
+              <span>零 GMS · 免密钥即用</span>
+            </div>
+          </div>
+
+          <!-- 交互式真机预览舞台 -->
+          <div class="hero-phone-col">
+            <div class="phone-stage">
+              <div class="phone-glow"></div>
+              <div class="phone-frame" id="hero-phone">
+                <div class="phone-screen">
+                  <!-- 状态栏（含 Android 16 实时活动药丸预览） -->
+                  <div class="phone-status">
+                    <div class="status-left">
+                      <span id="phone-clock">09:38</span>
+                      <span class="live-pill" id="phone-live-pill">↑ 144米</span>
+                    </div>
+                    <div class="status-right">5G ▂▄▆█</div>
+                  </div>
+                  <img id="phone-preview-img" src="images/home.png" alt="地图 Atlas Maps 实时预览" />
+                </div>
+              </div>
+
+              <!-- 底部场景快切胶囊 -->
+              <div class="stage-tabs" role="tablist" aria-label="切换预览界面">
+                <button class="stage-tab active" data-img="images/home.png" data-mode="explore" data-pill="0" type="button">探索首页</button>
+                <button class="stage-tab" data-img="images/routes.png" data-mode="driving" data-pill="0" type="button">多路线</button>
+                <button class="stage-tab" data-img="images/nav_driving.png" data-mode="driving" data-pill="1" type="button">语音导航</button>
+                <button class="stage-tab" data-img="images/transit.png" data-mode="transit" data-pill="0" type="button">公共交通</button>
+                <button class="stage-tab" data-img="images/modes_satellite.png" data-mode="satellite" data-pill="0" type="button">卫星视图</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 核心特性 -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">CRAFTED FOR ANDROID</div>
+          <h2 class="sec-title">不止形似，更是物理与光学级的还原</h2>
+          <p class="sec-sub">纯原生 Kotlin + Jetpack Compose Foundation 打造，无 Material3 臃肿包裹，无 Google Play 依赖。</p>
+        </div>
+
+        <div class="feat-grid">
+          <article class="glass-card feat-card">
+            <div class="feat-icon" style="background:linear-gradient(135deg,#38bdf8,#007aff)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 6.4 15.4"/><circle cx="9.5" cy="9.5" r="2"/></svg>
+            </div>
+            <h3>iOS 26 液态玻璃光学引擎</h3>
+            <p>Android 13+ 硬件高斯模糊串联 AGSL 曲面斜角折射、RGB 三通道棱镜色散、Apple Vibrancy、底部暖色焦散，以及 X/Y 异相果冻按压、触点扩散光波与线性马达震感。</p>
+          </article>
+
+          <article class="glass-card feat-card">
+            <div class="feat-icon" style="background:linear-gradient(135deg,#34c759,#0d9488)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 19V5m0 0l-5 5m5-5l5 5"/><rect x="3" y="19" width="18" height="2" rx="1"/></svg>
+            </div>
+            <h3>Android 16 原生实时活动</h3>
+            <p>导航启动即调用系统级 Live Updates（<code>PROMOTED_ONGOING</code> + <code>ProgressStyle</code>）：锁屏与通知栏实时呈现分段路况进度条、移动导航标，切后台自动收起为状态栏实时药丸。</p>
+          </article>
+
+          <article class="glass-card feat-card">
+            <div class="feat-icon" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <h3>GPU 硬件纹理与多线程引擎</h3>
+            <p>8 线程网络池 + 2 线程异步磁盘池 + 多核 GPU <code>HARDWARE</code> 位图解码池，配合底图/液态玻璃显存脏缓存、60fps 独立蓝点图层与 VSYNC 锁帧惯性滑行，高刷屏稳如磐石。</p>
+          </article>
+
+          <article class="glass-card feat-card">
+            <div class="feat-icon" style="background:linear-gradient(135deg,#8b5cf6,#6366f1)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            </div>
+            <h3>四大视图与实时交通路况</h3>
+            <p>探索 / 驾车 / 公共交通 / 高清卫星 4 种地图模式一键切换，内置高德 GCJ-02 精准纠偏底图、实时 RGBA 路况叠加层、卫星路网标注、动态三段比例尺与液态玻璃指北针。</p>
+          </article>
+
+          <article class="glass-card feat-card">
+            <div class="feat-icon" style="background:linear-gradient(135deg,#0ea5e9,#2563eb)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M9 18l6-6-6-6"/><circle cx="5" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>
+            </div>
+            <h3>五模式多路线与中文语音导航</h3>
+            <p>驾车、步行、公共交通、骑行、网约车深链全覆盖；支持避开收费/高速/渡轮、多途经停靠站、深色熏黑玻璃转向横幅、原生中文 TTS 语音播报与异常事件上报。</p>
+          </article>
+
+          <article class="glass-card feat-card">
+            <div class="feat-icon" style="background:linear-gradient(135deg,#ec4899,#f43f5e)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </div>
+            <h3>个性头像、自定义字体与纯净体验</h3>
+            <p>支持从系统相册自定义圆形头像与昵称、导入本地 <code>.ttf/.otf</code> 字体、可选接入高德 Web 服务 API Key，零示例假数据、零广告弹窗、支持软件内一键更新。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Android 16 实时活动专题展示 -->
+    <section class="section" id="live">
+      <div class="container">
+        <div class="glass-card spotlight">
+          <div class="spotlight-copy">
+            <div class="sec-kicker">ANDROID 16 LIVE UPDATES</div>
+            <h2 class="sec-title">切出应用，转向与路况依然常伴左右</h2>
+            <p class="sec-sub" style="margin:14px 0 22px;text-align:left">
+              开始驾车、步行、骑行或公共交通导航后，Atlas Maps 会自动启用系统原生实时活动。后台保活服务持续追踪 GPS 进度，零阻塞渲染矢量转向图标与分段拥堵色彩，在状态栏、锁屏与息屏显示（AOD）同步更新。
+            </p>
+            <ul class="check-list">
+              <li><strong>状态栏实时药丸</strong>：切回桌面或聊天软件时，顶部时间旁常驻精简转向箭头与距离（如 <code>↑ 144米</code>）。</li>
+              <li><strong>ProgressStyle 路况进度条</strong>：绿/橙/红实时路况分段与移动箭头标、终点红标一目了然。</li>
+              <li><strong>锁屏直接操作</strong>：无需解锁回到 App，直接在实时活动卡片一键切换语音或「结束路线」。</li>
+              <li><strong>全版本平滑兼容</strong>：Android 8–15 自动呈现高优先级常驻导航卡片，兼容主流国产系统实况窗。</li>
+            </ul>
+          </div>
+          <div class="spotlight-shots">
+            <figure class="spot-shot" data-lightbox="images/live_activity.png" data-cap="Android 16 原生实时活动卡片（ProgressStyle 路况分段进度条 + 语音/结束操作）">
+              <img src="images/live_activity.png" alt="Android 16 原生实时活动卡片" loading="lazy" />
+              <figcaption>通知栏 / 锁屏实时活动卡片</figcaption>
+            </figure>
+            <figure class="spot-shot" data-lightbox="images/live_pill.png" data-cap="切回桌面后状态栏顶部原生显示实时导航药丸（↑ 144米）">
+              <img src="images/live_pill.png" alt="Android 16 状态栏实时活动药丸" loading="lazy" />
+              <figcaption>状态栏实时导航药丸</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 真机画面画廊 -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">REAL SCREENSHOTS</div>
+          <h2 class="sec-title">全场景真机实拍</h2>
+          <p class="sec-sub">以下画面均在 Android 16 实机/模拟器环境下真实渲染截取，点击任意画面可放大细赏液态玻璃折射细节。</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="shot-item" data-lightbox="images/home.png" data-cap="探索首页：悬浮天气 AQI 徽章、液态玻璃指北针与底卡折射">
+            <img src="images/home.png" alt="探索首页" loading="lazy" />
+            <figcaption>探索首页 · 液态玻璃折射</figcaption>
+          </figure>
+          <figure class="shot-item" data-lightbox="images/modes_light.png" data-cap="浅色地图模式面板：探索 / 驾车 / 公共交通 / 卫星">
+            <img src="images/modes_light.png" alt="浅色地图模式" loading="lazy" />
+            <figcaption>地图模式 · 浅色探索</figcaption>
+          </figure>
+          <figure class="shot-item" data-lightbox="images/modes_satellite.png" data-cap="高清卫星影像叠加路网标注与深色液态玻璃开关">
+            <img src="images/modes_satellite.png" alt="卫星模式" loading="lazy" />
+            <figcaption>高清卫星 · 实时路网标注</figcaption>
+          </figure>
+          <figure class="shot-item" data-lightbox="images/routes.png" data-cap="多备选驾车路线规划：红橙绿路况彩段、气泡标注与 5 模式果冻滑块">
+            <img src="images/routes.png" alt="驾车多路线规划" loading="lazy" />
+            <figcaption>驾车多路线 · 路况彩段</figcaption>
+          </figure>
+          <figure class="shot-item" data-lightbox="images/nav_driving.png" data-cap="逐向语音导航：深色熏黑液态玻璃转向横幅与次级指引胶囊">
+            <img src="images/nav_driving.png" alt="逐向语音导航" loading="lazy" />
+            <figcaption>逐向语音导航 · 熏黑玻璃</figcaption>
+          </figure>
+          <figure class="shot-item" data-lightbox="images/nav_expanded.png" data-cap="导航底部抽屉：停靠站、共享到达时间、异常上报、模拟演示与结束路线">
+            <img src="images/nav_expanded.png" alt="导航展开菜单" loading="lazy" />
+            <figcaption>导航控制抽屉</figcaption>
+          </figure>
+          <figure class="shot-item" data-lightbox="images/transit.png" data-cap="公共交通路线规划：步行衔接、发车间隔、参考票价与多方案切换">
+            <img src="images/transit.png" alt="公共交通规划" loading="lazy" />
+            <figcaption>公共交通 · 轨交与公交</figcaption>
+          </figure>
+          <figure class="shot-item" data-lightbox="images/profile.png" data-cap="个人资料库：相册自定义圆形头像、常用家/公司、收藏与离线缓存管理">
+            <img src="images/profile.png" alt="个人资料库与自定义头像" loading="lazy" />
+            <figcaption>资料库 · 自定义头像</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 性能与数据源架构 -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">ARCHITECTURE &amp; DATA</div>
+          <h2 class="sec-title">开箱即用，也可自由增强</h2>
+          <p class="sec-sub">免密钥架构保障下载即用；在设置中填入个人高德 Web 服务 Key 即可解锁国内全量商铺与精确换乘。</p>
+        </div>
+
+        <div class="arch-grid">
+          <div class="glass-card arch-card">
+            <h3>免密钥默认服务</h3>
+            <ul class="arch-list">
+              <li><span>底图与路况</span><strong>高德标准 / 交通 / 卫星 / 实时路况瓦片（GCJ-02 精准纠偏）</strong></li>
+              <li><span>地点与周边</span><strong>Photon + OpenStreetMap Nominatim 实时检索</strong></li>
+              <li><span>路线与语音</span><strong>Valhalla 中文逐向多路线 + OSRM 自动兜底 + 系统中文 TTS</strong></li>
+              <li><span>天气与 AQI</span><strong>Open-Meteo 实时气温与国标 HJ 633-2012 AQI</strong></li>
+            </ul>
+          </div>
+
+          <div class="glass-card arch-card">
+            <h3>GPU 与多线程防卡顿流水线</h3>
+            <ul class="arch-list">
+              <li><span>纹理直驻显存</span><strong>Android 8+ <code>Bitmap.Config.HARDWARE</code> 零上传解码</strong></li>
+              <li><span>三级线程池</span><strong>8 线程网络拉取 + 2 线程异步磁盘 + 多核并行位图解码</strong></li>
+              <li><span>显存脏缓存</span><strong>底图与 AGSL 液态玻璃 <code>lensLayer</code> 静止帧零重录</strong></li>
+              <li><span>渲染零阻塞</span><strong>路线 Mercator 后台预投影、像素抽稀、文字排版 LRU 与后台持久化</strong></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 赞赏支持（默认首选微信收款码） -->
+    <section class="section" id="support">
+      <div class="container">
+        <div class="glass-card support-card">
+          <div class="support-copy">
+            <div class="sec-kicker">SUPPORT THE DEVELOPER</div>
+            <h2 class="sec-title" style="text-align:left">请作者喝杯咖啡 ☕</h2>
+            <p class="sec-sub" style="text-align:left;margin:12px 0 20px">
+              地图 · Atlas Maps 由个人独立开发与长期维护，无广告、不追踪隐私，持续跟进最新 Android 特性与光学动效。如果它让你的出行更顺手从容，欢迎用微信或支付宝赞赏支持项目持续迭代！
+            </p>
+            <div class="pay-tabs" role="tablist">
+              <button class="pay-tab active" data-pay="wechat" type="button">微信赞赏（首选）</button>
+              <button class="pay-tab" data-pay="alipay" type="button">支付宝赞赏</button>
+            </div>
+            <p class="pay-note" id="pay-note">打开微信「扫一扫」，感谢你的每一份鼓励！</p>
+          </div>
+          <div class="support-qr-wrap" id="support-qr-box" data-pay="wechat">
+            <div class="qr-card-title" id="qr-card-title">微信赞赏 · 推荐首选</div>
+            <div class="qr-white">
+              <img id="qr-img" src="images/qr_wechat.png" alt="微信收款码" />
+            </div>
+            <div class="qr-card-hint" id="qr-card-hint">打开微信「扫一扫」</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 页脚与同系列作品 -->
+    <footer class="footer">
+      <div class="container">
+        <div class="series-row">
+          <span class="series-label">同系列 Android 原生 iOS 风格作品：</span>
+          <a href="https://cndichengyu.github.io/memo-notes/" target="_blank" rel="noopener">📝 备忘录 · Memo Notes</a>
+          <a href="https://cndichengyu.github.io/folio-books/" target="_blank" rel="noopener">📚 图书 · Folio Books</a>
+          <a href="https://cndichengyu.github.io/ios-keyboard/" target="_blank" rel="noopener">⌨️ 输入法 · iOS Keyboard</a>
+          <a href="https://cndichengyu.github.io/atmos-weather/" target="_blank" rel="noopener">🌤️ 天气 · Atmos Weather</a>
+        </div>
+        <div class="footer-meta">
+          <span>地图 · Atlas Maps v1.1.0 · 免费闭源发布</span>
+          <span>·</span>
+          <a href="https://github.com/cndichengyu/atlas-maps" target="_blank" rel="noopener">GitHub 仓库</a>
+          <span>·</span>
+          <a href="https://github.com/cndichengyu/atlas-maps/releases" target="_blank" rel="noopener">历史发行版</a>
+          <span>·</span>
+          <a href="version.json" target="_blank" rel="noopener">version.json</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 真机截图大图灯箱 -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lb-close" id="lb-close" type="button" aria-label="关闭预览">×</button>
+    <img id="lb-img" src="" alt="" />
+    <p id="lb-cap"></p>
+  </div>
+
+  <script src="app.js?v=1.1.0"></script>
+</body>
+</html>
