@@ -1,16 +1,16 @@
 {
-  "versionCode": 4,
-  "versionName": "1.2.0",
-  "title": "v1.2.0 · 三引擎极速中文瞬搜、全国 58 城真地铁换乘与实时进站倒计时",
-  "notes": "• 搜索响应速度与中文地名覆盖全面跃升：防抖降至 110ms、输入过程不闪白；新增本地 0ms 地铁站/收藏/缓存瞬搜，并改用 ArcGIS 中文商铺地标 + Photon + OSM 三引擎并发竞速流式返回（最快约 270ms 出结果，全面覆盖商圈、餐馆、地标、小区与街道）\n• 全国 58 城真实地铁路网与多换乘规划（免密钥开箱即用）：内置北京、上海、广州、深圳、成都、杭州、武汉、南京、重庆、西安等 58 城轨交路网与 14 天磁盘缓存，直接规划真实具体线路（如「地铁2号线 → 南京东路换乘 → 地铁10号线」），并在地图按每条线路官方颜色分段绘制与标注换乘站\n• 高德/百度同款「下一班车倒计时 + 下一站预计到达」：读取各站真实首末班车时刻表并结合高峰/平峰/夜间间隔，实时跳动显示「下一班即将进站 / 约 X 分钟后进站 · 后续 X 分钟」、下一站预计到达时刻与可展开完整途经站点时间轴；地点详情与 Android 16 导航实时活动同步呈现真实线路与进站倒计时",
-  "apkUrl": "https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk",
-  "apkSize": 13448435,
-  "releaseUrl": "https://github.com/cndichengyu/atlas-maps/releases/tag/v1.2.0",
+  "versionCode": 5,
+  "versionName": "1.3.0",
+  "title": "v1.3.0 · 6 款自然中文导航语音包、全程自动语音领航与交互式地图官网",
+  "notes": "• 新增 6 款自然中文导航语音包（支持一键试听）：林知夏（温柔知性，默认推荐）、苏清禾（专业领航）、沈景行（沉稳低沉男声）、糯米团（元气陪伴）、极简清静（低打扰核心提示）及本机离线语音\n• 双引擎零无声播报架构：内置国内高速云端自然人声合成 + 本地磁盘 LRU 缓存 + 后续两步静默预取，彻底解决国产安卓机缺少系统中文 TTS 导致导航无声的问题；集成标准 Android AudioFocus 导航播报自动压低背景音乐，隧道或断网时无缝切回本机离线语音兜底\n• 全程实时 GPS 与公共交通自动语音触发：真实驾驶/步行导航自动吸附路线并在 500m / 150m / 路口 / 到达触发口语化人声播报；公交导航自动播报乘车线路、下一班进站时间与换乘指引，点击任意步骤即刻朗读该段详情\n• 导航语音中心双入口：支持在「资料库 → 导航语音与音色」及导航展开抽屉/公交导航栏随时切换音色与播报频率\n• 官方网站全面重构为沉浸式真实交互地图：打开网页即可拖拽缩放实时高德 Retina 地图、飞跃 5 城、切换探索/路况/地铁/卫星真实图层并在线试听 6 款导航语音",
+  "apkUrl": "https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk",
+  "apkSize": 13464819,
+  "releaseUrl": "https://github.com/cndichengyu/atlas-maps/releases/tag/v1.3.0",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk",
-    "https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk",
-    "https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk",
-    "https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk",
-    "https://hk.gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk"
+    "https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk",
+    "https://hk.gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk"
   ]
 }
