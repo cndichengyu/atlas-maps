@@ -278,10 +278,10 @@
   const primaryLinks = document.querySelectorAll('.js-dl-primary');
   const mirrorStatus = document.getElementById('mirror-status');
   const mirrorProbes = [
-    { idx: 0, name: '高速线路 1', ping: 'https://git.yylx.win/' },
-    { idx: 1, name: '高速线路 2', ping: 'https://gh-proxy.org/' },
-    { idx: 2, name: '高速线路 3', ping: 'https://gh-proxy.com/' },
-    { idx: 3, name: '高速线路 4', ping: 'https://gh.ddlc.top/' },
+    { idx: 0, name: '高速线路 1', ping: 'https://gh-proxy.org/' },
+    { idx: 1, name: '高速线路 2', ping: 'https://gh-proxy.com/' },
+    { idx: 2, name: '高速线路 3', ping: 'https://gh.ddlc.top/' },
+    { idx: 3, name: '高速线路 4', ping: 'https://git.yylx.win/' },
   ];
 
   function selectMirror(idx, noteText) {

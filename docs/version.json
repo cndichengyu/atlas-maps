@@ -7,10 +7,10 @@
   "apkSize": 13415667,
   "releaseUrl": "https://github.com/cndichengyu/atlas-maps/releases/tag/v1.1.0",
   "mirrors": [
-    "https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk",
     "https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk",
     "https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk",
     "https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk",
     "https://hk.gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk"
   ]
 }
