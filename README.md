@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://cndichengyu.github.io/atlas-maps/"><strong>🌐 访问官方网站</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk"><strong>⬇️ 立即下载 (v1.1.0)</strong></a>
+  <a href="https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk"><strong>⚡ 国内高速下载 (v1.1.0 · 12.8 MB)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cndichengyu/atlas-maps/releases"><strong>📦 全部版本</strong></a>
 </p>
@@ -46,9 +46,13 @@
 
 ## 下载安装
 
-前往 [Releases 页面](https://github.com/cndichengyu/atlas-maps/releases/tag/v1.1.0) 或点击下方直链获取最新版本：
+安装包已做深度瘦身（仅 **12.8 MB**），应用内更新同时内置**多节点并发测速 + 4 线程分片并发下载**。国内用户推荐优先使用下方高速加速线路：
 
-- 👉 **[下载 atlas-maps-v1.1.0.apk](https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk)**
+- ⚡ **[国内高速线路 1（推荐）](https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk)**
+- ⚡ **[国内高速线路 2](https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk)**
+- ⚡ **[国内高速线路 3](https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk)**
+- ⚡ **[国内高速线路 4](https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk)**
+- 🌐 **[GitHub 官方直链 (atlas-maps-v1.1.0.apk)](https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/atlas-maps/releases/tag/v1.1.0)
 
 ### 安装要求
 - Android 8.0（API 26）及以上，推荐 Android 13+ 体验完整 AGSL 实时液态玻璃折射，Android 16+ 体验原生状态栏实时活动药丸与 `ProgressStyle` 路况进度条。

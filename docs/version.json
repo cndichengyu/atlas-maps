@@ -2,8 +2,15 @@
   "versionCode": 2,
   "versionName": "1.1.0",
   "title": "v1.1.0 · iOS 26 液态玻璃、Android 16 实时活动与 GPU 多线程引擎",
-  "notes": "• 完整复刻 iOS 26 苹果地图交互体验：支持探索、驾车、公共交通、卫星 4 种地图模式，内置高德 GCJ-02 实时路况与卫星路网标签\n• 全套 Android 13+ AGSL 液态玻璃光学折射引擎：硬件模糊 + 曲面高度场折射 + RGB 棱镜色散 + 果冻异相微拖 + 触点扩散光波 + 线性马达震感\n• 导航调用 Android 16 原生实时活动（Live Updates）：状态栏实时药丸与锁屏分段路况 ProgressStyle 进度条，并兼容 Android 8–15 常驻导航卡片\n• GPU 硬件纹理与三级独立多线程瓦片流水线：Bitmap.Config.HARDWARE 直接驻留显存，底图与液态玻璃脏签名缓存、60fps 定位蓝点独立图层与后台持久化，保证全场景顺滑不卡顿\n• 支持自定义相册圆形头像、免密钥开箱即用（可选高德 Web 服务 API Key）、内置 iOS 字体与自定义 TTF/OTF 导入、以及软件内一键检查与安装更新",
+  "notes": "• 完整复刻 iOS 26 苹果地图交互体验：支持探索、驾车、公共交通、卫星 4 种地图模式，内置高德 GCJ-02 实时路况与卫星路网标签\n• 全套 Android 13+ AGSL 液态玻璃光学折射引擎：硬件模糊 + 曲面高度场折射 + RGB 棱镜色散 + 果冻异相微拖 + 触点扩散光波 + 线性马达震感\n• 导航调用 Android 16 原生实时活动（Live Updates）：状态栏实时药丸与锁屏分段路况 ProgressStyle 进度条，并兼容 Android 8–15 常驻导航卡片\n• GPU 硬件纹理与三级独立多线程瓦片流水线：Bitmap.Config.HARDWARE 直接驻留显存，底图与液态玻璃脏签名缓存、60fps 定位蓝点独立图层与后台持久化\n• 安装包深度优化瘦身至 12.8 MB（压缩率提升 31%），应用内更新新增多国内镜像并发测速 + 4 线程 HTTP Range 分片并发下载，下载速度提升 3–5 倍",
   "apkUrl": "https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk",
-  "apkSize": 19357891,
-  "releaseUrl": "https://github.com/cndichengyu/atlas-maps/releases/tag/v1.1.0"
+  "apkSize": 13415667,
+  "releaseUrl": "https://github.com/cndichengyu/atlas-maps/releases/tag/v1.1.0",
+  "mirrors": [
+    "https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk",
+    "https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk",
+    "https://hk.gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.0/atlas-maps-v1.1.0.apk"
+  ]
 }

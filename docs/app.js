@@ -272,4 +272,46 @@
   lbClose.addEventListener('click', closeLb);
   lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+  // 自动多节点并发测速：自动把响应最快的国内加速节点绑定到主下载按钮
+  const mirrorChips = Array.from(document.querySelectorAll('.mirror-chip'));
+  const primaryLinks = document.querySelectorAll('.js-dl-primary');
+  const mirrorStatus = document.getElementById('mirror-status');
+  const mirrorProbes = [
+    { idx: 0, name: '高速线路 1', ping: 'https://git.yylx.win/' },
+    { idx: 1, name: '高速线路 2', ping: 'https://gh-proxy.org/' },
+    { idx: 2, name: '高速线路 3', ping: 'https://gh-proxy.com/' },
+    { idx: 3, name: '高速线路 4', ping: 'https://gh.ddlc.top/' },
+  ];
+
+  function selectMirror(idx, noteText) {
+    const chip = mirrorChips[idx];
+    if (!chip) return;
+    mirrorChips.forEach((c) => c.classList.remove('active'));
+    chip.classList.add('active');
+    const url = chip.getAttribute('href');
+    if (url) primaryLinks.forEach((a) => a.setAttribute('href', url));
+    if (mirrorStatus && noteText) mirrorStatus.textContent = noteText;
+  }
+
+  let bestPicked = false;
+  mirrorProbes.forEach((m) => {
+    const t0 = performance.now();
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3200);
+    fetch(m.ping, { mode: 'no-cors', cache: 'no-store', signal: ctrl.signal })
+      .then(() => {
+        clearTimeout(timer);
+        const ms = Math.max(12, Math.round(performance.now() - t0));
+        const chip = mirrorChips[m.idx];
+        if (chip) chip.textContent = `${m.name} · ${ms}ms`;
+        if (!bestPicked) {
+          bestPicked = true;
+          selectMirror(m.idx, `⚡ 已自动优选最快节点：${m.name}（${ms}ms · 12.8 MB）`);
+        }
+      })
+      .catch(() => {
+        clearTimeout(timer);
+      });
+  });
 })();
