@@ -1,16 +1,16 @@
 {
-  "versionCode": 5,
-  "versionName": "1.3.0",
-  "title": "v1.3.0 · 6 款自然中文导航语音包、全程自动语音领航与交互式地图官网",
-  "notes": "• 新增 6 款自然中文导航语音包（支持一键试听）：林知夏（温柔知性，默认推荐）、苏清禾（专业领航）、沈景行（沉稳低沉男声）、糯米团（元气陪伴）、极简清静（低打扰核心提示）及本机离线语音\n• 双引擎零无声播报架构：内置国内高速云端自然人声合成 + 本地磁盘 LRU 缓存 + 后续两步静默预取，彻底解决国产安卓机缺少系统中文 TTS 导致导航无声的问题；集成标准 Android AudioFocus 导航播报自动压低背景音乐，隧道或断网时无缝切回本机离线语音兜底\n• 全程实时 GPS 与公共交通自动语音触发：真实驾驶/步行导航自动吸附路线并在 500m / 150m / 路口 / 到达触发口语化人声播报；公交导航自动播报乘车线路、下一班进站时间与换乘指引，点击任意步骤即刻朗读该段详情\n• 导航语音中心双入口：支持在「资料库 → 导航语音与音色」及导航展开抽屉/公交导航栏随时切换音色与播报频率\n• 官方网站全面重构为沉浸式真实交互地图：打开网页即可拖拽缩放实时高德 Retina 地图、飞跃 5 城、切换探索/路况/地铁/卫星真实图层并在线试听 6 款导航语音",
-  "apkUrl": "https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk",
-  "apkSize": 13464819,
-  "releaseUrl": "https://github.com/cndichengyu/atlas-maps/releases/tag/v1.3.0",
+  "versionCode": 6,
+  "versionName": "1.3.1",
+  "title": "v1.3.1 · 端侧 Kokoro v1.1 真人级神经网络导航语音 & 官网全新重构",
+  "notes": "• 彻底告别机械机器人声：内置 Sherpa-ONNX 端侧神经网络引擎，支持一键国内多线路高速下载 Kokoro v1.1-zh 精简 5 人声包（林知夏温柔女声、苏清禾专业女声、沈景行沉稳醇厚男声、糯米团清甜活泼女声、极简清静），每位播报员均采用独立真实人类神经网络声纹（绝非机械变调），100% 本地离线流式合成、隧道不断音\n• 零等待真人试听体验：APK 内置 6 段原生 Kokoro 实录试听样本，下载人声包前即可 0ms 试听真实效果；未下载离线包时改为原声调用系统语音（pitch=1.0），移除旧版机械云端语音\n• 底图图层切换秒开优化：App 内探索/驾车/公交视图共享高清瓦片显存缓存，切换零重复拉取\n• 官网全面重构为克制的响应式编辑风格，并根治底图 CORS 拦截与跨城瓦片风暴，4 大图层加载提速数倍且全面适配桌面/平板/手机",
+  "apkUrl": "https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk",
+  "apkSize": 32500107,
+  "releaseUrl": "https://github.com/cndichengyu/atlas-maps/releases/tag/v1.3.1",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk",
-    "https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk",
-    "https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk",
-    "https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk",
-    "https://hk.gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk"
+    "https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk",
+    "https://hk.gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk"
   ]
 }

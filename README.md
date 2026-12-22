@@ -5,14 +5,14 @@
 <h1 align="center">地图 · Atlas Maps</h1>
 
 <p align="center">
-  <strong>山河路网，一眼明澈。</strong><br/>
-  面向 Android 原生打造的 iOS 26 风格苹果地图应用：Retina 超清图层、AGSL 液态玻璃光学折射、6 款自然中文导航语音播报、全国 58 城真地铁换乘与实时进站倒计时、三引擎极速瞬搜与 Android 16 导航实时活动（闭源免费发布）。
+  <strong>熟悉的苹果地图，原生运行在 Android。</strong><br/>
+  面向 Android 原生打造的 iOS 26 风格苹果地图应用：Retina 超清图层、AGSL 液态玻璃光学折射、端侧 Kokoro v1.1 真人级神经网络导航语音、全国 58 城真地铁换乘与实时进站倒计时、三引擎极速瞬搜与 Android 16 导航实时活动（闭源免费发布）。
 </p>
 
 <p align="center">
   <a href="https://cndichengyu.github.io/atlas-maps/"><strong>🌐 访问交互式地图官网</strong></a>
   &nbsp;·&nbsp;
-  <a href="https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk"><strong>⚡ 国内高速下载 (v1.3.0 · 12.8 MB)</strong></a>
+  <a href="https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk"><strong>国内高速下载 (v1.3.1 · 31.0 MB)</strong></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/cndichengyu/atlas-maps/releases"><strong>📦 全部版本</strong></a>
 </p>
@@ -38,7 +38,7 @@
 ## 核心特性
 
 - **Retina z=19 超清底图与四大地图视图**：高分屏自适应 DPI 瓦片层级 + 双三次重采样，彻底消除 1080p/2K 拉伸发糊；探索 / 驾车路况 / 公共交通 / 高清卫星自由切换。
-- **6 款自然中文导航语音播报**：内置林知夏（温柔知性）、苏清禾（专业领航）、沈景行（沉稳男声）、糯米团（元气陪伴）、极简清静与本机离线语音，一键试听、云端自然合成 + 下两步静默预取 + AudioFocus 自动压低音乐音量 + 断网离线兜底，真实 GPS 500m / 150m / 路口与公交换乘全程自动播报。
+- **端侧 Kokoro v1.1 真人级神经网络导航语音**：内置 Sherpa-ONNX 端侧推理引擎，支持一键国内多线路高速下载 5 款独立真人声纹（林知夏温柔女声、苏清禾专业女声、沈景行醇厚男声、糯米团清甜女声、极简清静），100% 离线实时流式合成、彻底告别机械机器人声；支持 AudioFocus 自动压低音乐音量与本机系统语音兜底。
 - **全国 58 城真地铁换乘与实时进站倒计时**：免密钥覆盖北上广深成杭宁汉渝西津苏港澳台等 58 城轨交路网与首末班时刻，自动规划具体线路与换乘站、按官方色分段绘制、每 15 秒实时跳动显示「下一班几分钟进站」与可展开途经站点时间轴。
 - **三引擎极速中文瞬搜**：本地 0ms 地铁站/缓存瞬搜 + ArcGIS 中文商铺地标 + Photon + OSM 三引擎并发流式竞速（最快约 270ms 出结果）。
 - **iOS 26 液态玻璃光学与果冻物理**：Android 13+ 硬件高斯模糊串联 AGSL 曲面斜角折射、RGB 三通道棱镜色散、Apple Vibrancy 与果冻按压触感。
@@ -47,13 +47,13 @@
 
 ## 下载安装
 
-安装包仅 **12.8 MB**，官网与应用内更新均内置**多节点自动测速 + 4 线程分片并发下载**。国内用户推荐优先使用下方高速加速线路：
+安装包 **31.0 MB**（含 `arm64-v8a` / `armeabi-v7a` 端侧神经网络语音推理引擎），官网与应用内更新均内置**多节点自动测速 + 4 线程分片并发下载**。国内用户推荐优先使用下方高速加速线路：
 
-- ⚡ **[国内高速线路 1（推荐）](https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk)**
-- ⚡ **[国内高速线路 2](https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk)**
-- ⚡ **[国内高速线路 3](https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk)**
-- ⚡ **[国内高速线路 4](https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk)**
-- 🌐 **[GitHub 官方直链 (atlas-maps-v1.3.0.apk)](https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.0/atlas-maps-v1.3.0.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/atlas-maps/releases/tag/v1.3.0)
+- **[国内高速线路 1（推荐）](https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk)**
+- **[国内高速线路 2](https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk)**
+- **[国内高速线路 3](https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk)**
+- **[国内高速线路 4](https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk)**
+- **[GitHub 官方直链 (atlas-maps-v1.3.1.apk)](https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk)** · [查看 Releases 页面](https://github.com/cndichengyu/atlas-maps/releases/tag/v1.3.1)
 
 ### 安装要求
 - Android 8.0（API 26）及以上，推荐 Android 13+ 体验完整 AGSL 实时液态玻璃折射，Android 16+ 体验原生状态栏实时活动药丸与 `ProgressStyle` 进度条。
