@@ -1,6 +1,6 @@
 (() => {
   /* ================================================================
-   * 0. RESPONSIVE MOBILE NAV DRAWER
+   * 0. MOBILE NAV DRAWER & DOWNLOAD MIRROR POPOVER
    * ================================================================ */
   const navToggle = document.getElementById('nav-toggle');
   const navLinks = document.getElementById('nav-links');
@@ -17,12 +17,27 @@
     });
   }
 
+  const mirrorDropdown = document.getElementById('mirror-dropdown');
+  const mirrorToggle = document.getElementById('mirror-toggle');
+  if (mirrorDropdown && mirrorToggle) {
+    mirrorToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = mirrorDropdown.classList.toggle('open');
+      mirrorToggle.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (!mirrorDropdown.contains(e.target)) {
+        mirrorDropdown.classList.remove('open');
+        mirrorToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+
   /* ================================================================
    * 1. FAST ZERO-CORS INTERACTIVE MAP ENGINE (AMap GCJ-02 Retina Tiles)
-   *    - 无 crossOrigin 阻塞（确保探索 / 路况 / 地铁 / 卫星 100% 正常加载）
-   *    - 切换城市瞬时落点 + 淡入，零沿途无效瓦片风暴
-   *    - 中心向外优先队列 + 只读父瓦片兜底（不重复发父层请求）
-   *    - 闲时静默预热其余 4 城中心图块，切城即开
+   *    - 无 crossOrigin 阻塞，探索 / 路况 / 地铁 / 卫星 100% 正常极速加载
+   *    - 瞬时切城落点（零跨省沿途无效瓦片请求风暴）
+   *    - 中心向外优先排序 + 只读父瓦片缓存兜底 + 闲时静默预热其余 4 城
    * ================================================================ */
   const stage = document.getElementById('map-preview');
   const canvas = document.getElementById('live-map-canvas');
@@ -39,9 +54,9 @@
 
   const CITIES = {
     shanghai: {
-      name: '上海 · 陆家嘴',
+      name: '上海',
       lat: 31.255, lon: 121.491, zoom: 13.7,
-      dur: '27 分钟', live: '2号线 下一班约 2 分钟进站',
+      dur: '27 分钟', live: '2号线 约 2 分钟进站',
       sub: '陆家嘴上车 · 南京东路换乘 · 共 6 站 · ¥4',
       badges: [{ label: '2号线', color: '#86b81c' }, { label: '10号线', color: '#9b7ede' }],
       legs: [
@@ -55,9 +70,9 @@
       ],
     },
     beijing: {
-      name: '北京 · 国贸',
+      name: '北京',
       lat: 39.918, lon: 116.456, zoom: 14.0,
-      dur: '18 分钟', live: '10号线 下一班即将进站',
+      dur: '18 分钟', live: '10号线 即将进站',
       sub: '国贸上车 · 团结湖下车 · 10号线直达 · ¥3',
       badges: [{ label: '10号线', color: '#009bc0' }, { label: '1号线', color: '#c23a30' }],
       legs: [
@@ -70,9 +85,9 @@
       ],
     },
     shenzhen: {
-      name: '深圳 · 湾畔',
+      name: '深圳',
       lat: 22.541, lon: 114.054, zoom: 14.0,
-      dur: '16 分钟', live: '4号线 下一班约 3 分钟进站',
+      dur: '16 分钟', live: '4号线 约 3 分钟进站',
       sub: '市民中心 → 会展中心 → 深圳湾方向 · ¥3',
       badges: [{ label: '4号线', color: '#da291c' }, { label: '1号线', color: '#00a651' }],
       legs: [
@@ -85,9 +100,9 @@
       ],
     },
     chengdu: {
-      name: '成都 · 春熙路',
+      name: '成都',
       lat: 30.654, lon: 104.072, zoom: 14.1,
-      dur: '14 分钟', live: '2号线 下一班约 2 分钟进站',
+      dur: '14 分钟', live: '2号线 约 2 分钟进站',
       sub: '春熙路上车 · 天府广场换乘 1号线 · ¥2',
       badges: [{ label: '2号线', color: '#ef6c00' }, { label: '1号线', color: '#1b3b8c' }],
       legs: [
@@ -100,9 +115,9 @@
       ],
     },
     hangzhou: {
-      name: '杭州 · 西湖',
+      name: '杭州',
       lat: 30.260, lon: 120.168, zoom: 14.0,
-      dur: '12 分钟', live: '1号线 下一班约 3 分钟进站',
+      dur: '12 分钟', live: '1号线 约 3 分钟进站',
       sub: '龙翔桥上车 · 凤起路换乘 2号线 · ¥2',
       badges: [{ label: '1号线', color: '#e62e2d' }, { label: '2号线', color: '#f39800' }],
       legs: [
@@ -152,7 +167,6 @@
     return [(lonToX(lon) - cam.cx) * wp + W / 2, (latToY(lat) - cam.cy) * wp + H / 2];
   }
 
-  // 高速瓦片缓存（LRU + 自动过期重试 + 不设 crossOrigin 防止路况/部分节点被 CORS 拦断）
   const tileCache = new Map();
   const MAX_TILES = 480;
 
@@ -168,7 +182,6 @@
     if (loadingBar) loadingBar.classList.toggle('active', inFlightCount > 0);
   }
 
-  // 只读缓存查找（用于父瓦片占位，绝对不发起额外网络请求！）
   function peekTile(layer, z, x, y) {
     const entry = tileCache.get(`${layer}/${z}/${x}/${y}`);
     return entry && entry.status === 'ready' ? entry.img : null;
@@ -179,13 +192,11 @@
     const existing = tileCache.get(key);
     if (existing) {
       if (existing.status === 'ready') {
-        // 刷新 LRU 位置
         tileCache.delete(key);
         tileCache.set(key, existing);
         return existing.img;
       }
       if (existing.status === 'loading') return null;
-      // 失败超过 3.5 秒后允许重试
       if (Date.now() - existing.failedAt < 3500) return null;
       tileCache.delete(key);
     }
@@ -211,12 +222,8 @@
         inFlightCount = Math.max(0, inFlightCount - 1);
         updateLoadingUi();
       }
-      if (ok) {
-        entry.status = 'ready';
-      } else {
-        entry.status = 'error';
-        entry.failedAt = Date.now();
-      }
+      if (ok) entry.status = 'ready';
+      else { entry.status = 'error'; entry.failedAt = Date.now(); }
       needsRedraw = true;
     };
 
@@ -239,12 +246,11 @@
   resize();
   window.addEventListener('resize', resize, { passive: true });
 
-  // 鼠标拖拽平移（触控端保留垂直滚动不锁死页面，横向/双指可拖地图）
   let dragging = false;
   let lastX = 0;
   let lastY = 0;
   canvas.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'touch') return; // 手机端避免误锁页面纵向滚动，用户可用城市标签与缩放按钮，或下面双指/横向交互
+    if (e.pointerType === 'touch') return;
     dragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
@@ -275,7 +281,6 @@
     const c = CITIES[key];
     if (!c) return;
     activeCityKey = key;
-    // 瞬时落点：不跨省插值，零无效沿途瓦片风暴
     cam.cx = lonToX(c.lon);
     cam.cy = latToY(c.lat);
     cam.zoom = c.zoom;
@@ -310,12 +315,10 @@
 
   document.querySelectorAll('.city-tab').forEach((b) => b.addEventListener('click', () => selectCity(b.dataset.city)));
   document.querySelectorAll('.layer-btn').forEach((b) => b.addEventListener('click', () => setMapMode(b.dataset.mode)));
-
   document.getElementById('btn-zoom-in')?.addEventListener('click', () => { cam.tz = Math.min(18, cam.tz + 1); needsRedraw = true; });
   document.getElementById('btn-zoom-out')?.addEventListener('click', () => { cam.tz = Math.max(11, cam.tz - 1); needsRedraw = true; });
   document.getElementById('btn-recenter')?.addEventListener('click', () => selectCity(activeCityKey));
 
-  // 闲时静默预热另外 4 座城市的中心 3x2 瓦片，实现切城 0ms 瞬开
   function idlePrefetchCities() {
     const queue = [];
     Object.keys(CITIES).forEach((k) => {
@@ -334,7 +337,6 @@
     let idx = 0;
     const pump = () => {
       if (idx >= queue.length) return;
-      // 仅在主视口空闲时每次温和预取 3 张
       if (inFlightCount === 0) {
         for (let k = 0; k < 3 && idx < queue.length; k++, idx++) {
           const t = queue[idx];
@@ -359,7 +361,6 @@
     const ty0 = Math.max(0, Math.floor((cam.cy - halfH) * n));
     const ty1 = Math.min(n - 1, Math.floor((cam.cy + halfH) * n));
 
-    // 按距离画布中心由近及远排序，确保视觉中心与线路区域最先出图
     const centerTx = cam.cx * n - 0.5;
     const centerTy = cam.cy * n - 0.5;
     const tiles = [];
@@ -382,7 +383,6 @@
       if (img) {
         ctx.drawImage(img, Math.floor(sx), Math.floor(sy), Math.ceil(tilePx) + 1, Math.ceil(tilePx) + 1);
       } else if (layer === 'std' || layer === 'sat') {
-        // 仅读缓存中的父瓦片兜底，绝不触发二次下载
         for (let shift = 1; shift <= 2; shift++) {
           const pz = zi - shift;
           if (pz < 3) break;
@@ -404,7 +404,6 @@
 
   let lastFrameTime = 0;
   function renderMap(now) {
-    // 仅缩放做顺滑插值；城市切换瞬间定位零抖动
     if (Math.abs(cam.tz - cam.zoom) > 0.004) {
       cam.zoom += (cam.tz - cam.zoom) * 0.22;
       needsRedraw = true;
@@ -413,7 +412,6 @@
       needsRedraw = true;
     }
 
-    // 限制空闲光点动画至 ~24fps，减少主线程功耗
     if (!needsRedraw && now - lastFrameTime < 42) {
       requestAnimationFrame(renderMap);
       return;
@@ -421,7 +419,7 @@
     lastFrameTime = now;
     needsRedraw = false;
 
-    ctx.fillStyle = mapMode === 'satellite' ? '#141923' : '#f2efe9';
+    ctx.fillStyle = mapMode === 'satellite' ? '#101520' : '#f2efe9';
     ctx.fillRect(0, 0, W, H);
 
     if (mapMode === 'satellite') {
@@ -432,7 +430,6 @@
       if (mapMode === 'driving') drawLayer('trf', 18, 0.95);
     }
 
-    // 绘制当前城市的真实地铁路线、换乘点与柔和移动蓝点
     const city = CITIES[activeCityKey];
     if (city) {
       const flatPts = [];
@@ -444,7 +441,7 @@
         ctx.lineJoin = 'round';
         ctx.beginPath();
         scr.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
-        ctx.strokeStyle = mapMode === 'satellite' ? 'rgba(20,25,35,0.88)' : 'rgba(255,255,255,0.94)';
+        ctx.strokeStyle = mapMode === 'satellite' ? 'rgba(16,21,32,0.88)' : 'rgba(255,255,255,0.95)';
         ctx.lineWidth = 9.5;
         ctx.stroke();
         ctx.strokeStyle = mapMode === 'driving' ? '#30d158' : leg.color;
@@ -460,8 +457,8 @@
         const t = prog - idx;
         const px = flatPts[idx][0] + (flatPts[idx + 1][0] - flatPts[idx][0]) * t;
         const py = flatPts[idx][1] + (flatPts[idx + 1][1] - flatPts[idx][1]) * t;
-        ctx.fillStyle = 'rgba(0, 113, 227, 0.22)';
-        ctx.beginPath(); ctx.arc(px, py, 13, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = 'rgba(0, 113, 227, 0.24)';
+        ctx.beginPath(); ctx.arc(px, py, 13.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#fff';
         ctx.beginPath(); ctx.arc(px, py, 7.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#0071e3';
@@ -476,9 +473,9 @@
         ctx.beginPath(); ctx.arc(sx, sy, 3.4, 0, Math.PI * 2); ctx.fill();
         ctx.font = '600 12px -apple-system, "PingFang SC", sans-serif';
         const tw = ctx.measureText(lb.text).width;
-        ctx.fillStyle = mapMode === 'satellite' ? 'rgba(20,25,35,0.88)' : 'rgba(255,255,255,0.94)';
+        ctx.fillStyle = mapMode === 'satellite' ? 'rgba(18,22,32,0.88)' : 'rgba(255,255,255,0.95)';
         ctx.beginPath();
-        ctx.roundRect(sx + 10, sy - 12, tw + 14, 23, 7);
+        ctx.roundRect(sx + 10, sy - 12, tw + 14, 23, 8);
         ctx.fill();
         ctx.strokeStyle = mapMode === 'satellite' ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.08)';
         ctx.lineWidth = 1;
@@ -490,12 +487,10 @@
 
     const curLat = yToLat(cam.cy);
     const curLon = xToLon(cam.cx);
-    if (coordReadout) {
-      coordReadout.textContent = `${curLat.toFixed(4)}° N, ${curLon.toFixed(4)}° E · Z${cam.zoom.toFixed(1)}`;
-    }
+    if (coordReadout) coordReadout.textContent = `${curLat.toFixed(4)}° N, ${curLon.toFixed(4)}° E`;
     if (scaleLabel) {
       const mPerPx = (156543.03392 * Math.cos((curLat * Math.PI) / 180)) / Math.pow(2, cam.zoom);
-      const rawM = mPerPx * 68;
+      const rawM = mPerPx * 72;
       scaleLabel.textContent = rawM >= 1000
         ? `${(rawM / 1000).toFixed(1)} 公里`
         : `${Math.max(20, Math.round(rawM / 20) * 20)} 米`;
@@ -519,7 +514,6 @@
         { name: '天潼路', color: '#9b7ede', tag: '下一站', mins: 7 },
         { name: '四川北路', color: '#9b7ede', tag: '', mins: 9 },
         { name: '海伦路', color: '#9b7ede', tag: '', mins: 11 },
-        { name: '邮电新村', color: '#9b7ede', tag: '', mins: 13 },
         { name: '四平路', color: '#9b7ede', tag: '下车', mins: 16 },
       ],
     },
@@ -541,10 +535,8 @@
       stops: [
         { name: '深圳北站', color: '#da291c', tag: '上车', mins: 0 },
         { name: '白石龙', color: '#da291c', tag: '下一站', mins: 3 },
-        { name: '民乐', color: '#da291c', tag: '', mins: 6 },
         { name: '上梅林', color: '#da291c', tag: '可换 9号线', mins: 9, transfer: true },
         { name: '莲花北', color: '#da291c', tag: '', mins: 12 },
-        { name: '少年宫', color: '#da291c', tag: '', mins: 14 },
         { name: '市民中心', color: '#da291c', tag: '下车', mins: 17 },
       ],
     },
@@ -570,8 +562,8 @@
     const cd = document.getElementById('metro-countdown');
     if (cd) {
       cd.textContent = nextMin <= 1
-        ? `${t.headLine} 下一班即将进站 · 后续 ${nextMin + t.headway} 分钟`
-        : `${t.headLine} 下一班约 ${nextMin} 分钟后进站 · 后续 ${nextMin + t.headway} 分钟`;
+        ? `${t.headLine} 下一班即将进站`
+        : `${t.headLine} 下一班约 ${nextMin} 分钟进站`;
     }
 
     const rail = document.getElementById('metro-rail');
@@ -591,69 +583,132 @@
   document.querySelectorAll('.seg-tab').forEach((b) => b.addEventListener('click', () => renderTrip(b.dataset.trip)));
 
   /* ================================================================
-   * 3. REAL KOKORO v1.1 NEURAL VOICE AUDITION PLAYER
-   *    优先直接播放本地预合成的 Kokoro v1.1 真人神经网络 MP3，零延迟、零机械感
+   * 3. DARK SPATIAL-AUDIO KOKORO v1.1 VOICE STUDIO
    * ================================================================ */
   const VOICE_SAMPLES = {
-    xiaoxia: { file: 'audio/xiaoxia.mp3', text: '你好呀，我是林知夏。前方两百米准备左转，进入世纪大道，祝你一路顺风。' },
-    qinghe:  { file: 'audio/qinghe.mp3',  text: '开始导航，全程六点八公里，预计二十三分钟到达。前方三百米请靠右行驶，进入高架匝道。' },
-    jingxing:{ file: 'audio/jingxing.mp3',text: '路线已规划好，我是沈景行。稳步出发，沿当前道路直行五百米，我为你全程护航。' },
-    nuomi:   { file: 'audio/nuomi.mp3',   text: '出发啦！下一班二号线列车大约两分钟后进站，到南京东路记得换乘十号线哦。' },
-    minimal: { file: 'audio/minimal.mp3', text: '前方两百米左转，世纪大道。' },
-    system:  { file: 'audio/system.mp3',  text: '已切换为本机离线语音播报，前方两百米右转进入主干道。' },
+    xiaoxia: {
+      title: '林知夏 · 温柔知性', badge: 'Kokoro 真人声纹', accent: '#38bdf8',
+      file: 'audio/xiaoxia.mp3',
+      text: '「你好呀，我是林知夏。前方两百米准备左转，进入世纪大道，祝你一路顺风。」',
+    },
+    qinghe: {
+      title: '苏清禾 · 专业领航', badge: 'Kokoro 真人声纹', accent: '#34d399',
+      file: 'audio/qinghe.mp3',
+      text: '「开始导航，全程六点八公里，预计二十三分钟到达。前方三百米请靠右行驶，进入高架匝道。」',
+    },
+    jingxing: {
+      title: '沈景行 · 沉稳护航', badge: 'Kokoro 真人男声', accent: '#818cf8',
+      file: 'audio/jingxing.mp3',
+      text: '「路线已规划好，我是沈景行。稳步出发，沿当前道路直行五百米，我为你全程护航。」',
+    },
+    nuomi: {
+      title: '糯米团 · 元气陪伴', badge: 'Kokoro 真人声纹', accent: '#fb923c',
+      file: 'audio/nuomi.mp3',
+      text: '「出发啦！下一班二号线列车大约两分钟后进站，到南京东路记得换乘十号线哦。」',
+    },
+    minimal: {
+      title: '极简清静 · 核心播报', badge: 'Kokoro 真人声纹', accent: '#22d3ee',
+      file: 'audio/minimal.mp3',
+      text: '「前方两百米左转，世纪大道。」',
+    },
+    system: {
+      title: '本机系统语音 · 离线兜底', badge: '系统原生 TTS', accent: '#94a3b8',
+      file: 'audio/system.mp3',
+      text: '「已切换为本机离线语音播报，前方两百米右转进入主干道。」',
+    },
   };
 
-  let curAudio = null;
-  let playingKey = null;
+  const studioCard = document.getElementById('voices');
+  const studioPlayer = document.getElementById('studio-player');
+  const studioPlayBtn = document.getElementById('studio-play-btn');
+  const studioTitle = document.getElementById('studio-title');
+  const studioBadge = document.getElementById('studio-badge');
+  const studioQuote = document.getElementById('studio-quote');
 
-  function stopVoiceDemo() {
+  let selectedVoiceKey = 'xiaoxia';
+  let curAudio = null;
+  let isPlaying = false;
+
+  function stopVoice() {
     if (curAudio) { curAudio.pause(); curAudio = null; }
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    document.querySelectorAll('.voice-row').forEach((r) => r.classList.remove('playing'));
-    playingKey = null;
+    isPlaying = false;
+    studioPlayer?.classList.remove('playing');
   }
 
-  function playVoiceDemo(key, row) {
-    if (playingKey === key) { stopVoiceDemo(); return; }
-    stopVoiceDemo();
+  function applyVoiceSelection(key, autoPlay) {
     const cfg = VOICE_SAMPLES[key];
     if (!cfg) return;
-    playingKey = key;
-    row.classList.add('playing');
+    selectedVoiceKey = key;
+    document.querySelectorAll('.voice-tile').forEach((t) => {
+      const act = t.dataset.voice === key;
+      t.classList.toggle('active', act);
+      if (act) t.style.setProperty('--tile-accent', cfg.accent);
+    });
+    if (studioCard) {
+      studioCard.style.setProperty('--tile-accent', cfg.accent);
+      studioCard.style.setProperty('--studio-glow', `${cfg.accent}38`);
+    }
+    if (studioTitle) studioTitle.textContent = cfg.title;
+    if (studioBadge) studioBadge.textContent = cfg.badge;
+    if (studioQuote) studioQuote.textContent = cfg.text;
+    if (autoPlay) playSelectedVoice();
+  }
 
-    const audio = new Audio(`${cfg.file}?v=1.3.1`);
+  function playSelectedVoice() {
+    stopVoice();
+    const cfg = VOICE_SAMPLES[selectedVoiceKey];
+    if (!cfg) return;
+    isPlaying = true;
+    studioPlayer?.classList.add('playing');
+
+    const audio = new Audio(`${cfg.file}?v=1.3.2`);
     curAudio = audio;
-    audio.onended = () => { if (playingKey === key) stopVoiceDemo(); };
+    audio.onended = () => { if (curAudio === audio) stopVoice(); };
     audio.onerror = () => {
-      if (playingKey !== key) return;
+      if (curAudio !== audio) return;
       curAudio = null;
       if ('speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(cfg.text);
+        const u = new SpeechSynthesisUtterance(cfg.text.replace(/[「」]/g, ''));
         u.lang = 'zh-CN';
-        u.onend = () => { if (playingKey === key) stopVoiceDemo(); };
-        u.onerror = () => { if (playingKey === key) stopVoiceDemo(); };
+        u.onend = () => stopVoice();
+        u.onerror = () => stopVoice();
         window.speechSynthesis.speak(u);
       } else {
-        stopVoiceDemo();
+        stopVoice();
       }
     };
     audio.play().catch(() => audio.onerror());
   }
 
-  document.querySelectorAll('.voice-row').forEach((row) => {
-    row.querySelector('.voice-play')?.addEventListener('click', () => playVoiceDemo(row.dataset.voice, row));
+  applyVoiceSelection('xiaoxia', false);
+
+  document.querySelectorAll('.voice-tile').forEach((tile) => {
+    tile.addEventListener('click', () => {
+      const k = tile.dataset.voice;
+      if (k === selectedVoiceKey && isPlaying) {
+        stopVoice();
+      } else {
+        applyVoiceSelection(k, true);
+      }
+    });
+  });
+  studioPlayBtn?.addEventListener('click', () => {
+    if (isPlaying) stopVoice();
+    else playSelectedVoice();
   });
 
   /* ================================================================
-   * 4. GALLERY ARROWS, MIRROR LATENCY PROBE, QR SWITCH & LIGHTBOX
+   * 4. GALLERY ARROWS, MIRROR AUTO-PROBE, QR SWITCH & LIGHTBOX
    * ================================================================ */
   const galStrip = document.getElementById('gallery-strip');
-  document.getElementById('gal-prev')?.addEventListener('click', () => galStrip?.scrollBy({ left: -520, behavior: 'smooth' }));
-  document.getElementById('gal-next')?.addEventListener('click', () => galStrip?.scrollBy({ left: 520, behavior: 'smooth' }));
+  document.getElementById('gal-prev')?.addEventListener('click', () => galStrip?.scrollBy({ left: -540, behavior: 'smooth' }));
+  document.getElementById('gal-next')?.addEventListener('click', () => galStrip?.scrollBy({ left: 540, behavior: 'smooth' }));
 
-  const mirrorLinks = Array.from(document.querySelectorAll('.mirror-link'));
+  const mirrorItems = Array.from(document.querySelectorAll('.mirror-item'));
   const primaryLinks = document.querySelectorAll('.js-dl-primary');
-  const mirrorStatus = document.getElementById('mirror-status');
+  const mirrorStatusSpan = document.querySelector('#mirror-status span');
+  const mirrorBtnLabel = document.getElementById('mirror-btn-label');
   const probes = [
     { idx: 0, name: '高速线路 1', ping: 'https://gh-proxy.org/' },
     { idx: 1, name: '高速线路 2', ping: 'https://gh-proxy.com/' },
@@ -661,14 +716,15 @@
     { idx: 3, name: '高速线路 4', ping: 'https://git.yylx.win/' },
   ];
 
-  function pickMirror(idx, text) {
-    const link = mirrorLinks[idx];
-    if (!link) return;
-    mirrorLinks.forEach((l) => l.classList.remove('active'));
-    link.classList.add('active');
-    const url = link.getAttribute('href');
+  function pickMirror(idx, statusMsg, shortName) {
+    const item = mirrorItems[idx];
+    if (!item) return;
+    mirrorItems.forEach((l) => l.classList.remove('active'));
+    item.classList.add('active');
+    const url = item.getAttribute('href');
     if (url) primaryLinks.forEach((a) => a.setAttribute('href', url));
-    if (mirrorStatus && text) mirrorStatus.textContent = text;
+    if (mirrorStatusSpan && statusMsg) mirrorStatusSpan.textContent = statusMsg;
+    if (mirrorBtnLabel && shortName) mirrorBtnLabel.textContent = shortName;
   }
 
   let picked = false;
@@ -680,11 +736,12 @@
       .then(() => {
         clearTimeout(tm);
         const ms = Math.max(12, Math.round(performance.now() - t0));
-        const link = mirrorLinks[m.idx];
-        if (link) link.textContent = `${m.name} (${ms}ms)`;
+        const item = mirrorItems[m.idx];
+        const msEl = item?.querySelector('.ms-val');
+        if (msEl) msEl.textContent = `${ms}ms`;
         if (!picked) {
           picked = true;
-          pickMirror(m.idx, `已优选最快国内节点：${m.name} · ${ms}ms · 31.0 MB`);
+          pickMirror(m.idx, `已优选最快国内节点：${m.name} (${ms}ms) · 31.0 MB · 零广告免密钥`, `${m.name}`);
         }
       })
       .catch(() => clearTimeout(tm));
@@ -703,14 +760,14 @@
       qrPanel?.setAttribute('data-pay', p);
       if (p === 'wechat') {
         qrImg.src = 'images/qr_wechat.png';
-        qrTitle.textContent = '微信赞赏 · 推荐首选';
+        qrTitle.textContent = '微信赞赏 · 首选';
         qrHint.textContent = '打开微信「扫一扫」';
-        payNote.textContent = '打开微信「扫一扫」即可赞赏，感谢你的每一份支持。';
+        payNote.textContent = '打开微信「扫一扫」即可支持，感谢每一份鼓励。';
       } else {
         qrImg.src = 'images/qr_alipay.png';
         qrTitle.textContent = '支付宝赞赏';
         qrHint.textContent = '打开支付宝「扫一扫」';
-        payNote.textContent = '打开支付宝「扫一扫」即可赞赏，感谢你的每一份支持。';
+        payNote.textContent = '打开支付宝「扫一扫」即可支持，感谢每一份鼓励。';
       }
     });
   });

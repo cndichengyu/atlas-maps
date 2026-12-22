@@ -4,130 +4,96 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>地图 · Atlas Maps — 原生运行在 Android 的苹果地图体验</title>
-  <meta name="description" content="地图 Atlas Maps：为 Android 原生打造的 iOS 26 液态玻璃苹果地图。高德超清 Retina 图层、全国 58 城实时地铁换乘、本地神经网络真人语音播报与 Android 16 导航实时活动。" />
+  <meta name="description" content="地图 Atlas Maps：面向 Android 原生打造的 iOS 26 液态玻璃苹果地图。高德超清 Retina 图层、全国 58 城实时地铁换乘、端侧 Kokoro v1.1 真人级神经网络语音与 Android 16 实时活动。" />
   <link rel="icon" type="image/svg+xml" href="images/icon.svg" />
-  <link rel="stylesheet" href="style.css?v=1.3.1" />
+  <link rel="stylesheet" href="style.css?v=1.3.2" />
 </head>
 <body>
 
-  <!-- ==================== 顶部响应式导航栏 ==================== -->
+  <!-- ==================== 顶部极简毛玻璃导航 ==================== -->
   <nav class="site-nav" aria-label="主导航">
     <div class="nav-inner">
       <a class="nav-brand" href="#top">
-        <img src="images/icon.svg" alt="Atlas Maps" width="26" height="26" />
-        <span class="brand-name">地图</span>
-        <span class="brand-ver">v1.3.1</span>
+        <img src="images/icon.svg" alt="Atlas Maps" width="24" height="24" />
+        <span>地图</span>
       </a>
 
       <div class="nav-links" id="nav-links">
-        <a href="#map-preview">实时底图</a>
-        <a href="#transit">地铁换乘</a>
-        <a href="#voices">语音试听</a>
-        <a href="#gallery">实机画面</a>
+        <a href="#live-map">实时底图</a>
+        <a href="#features">核心体验</a>
+        <a href="#voices">真人语音</a>
+        <a href="#gallery">实机预览</a>
         <a href="#support">支持作者</a>
       </div>
 
       <div class="nav-right">
-        <a class="nav-cta js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk">下载 APK</a>
-        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-            <path d="M4 7h16M4 17h16"/>
+        <a class="nav-cta js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk">下载 v1.3.1</a>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="展开导航菜单" aria-expanded="false">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M4 7.5h16M4 16.5h16"/>
           </svg>
         </button>
       </div>
     </div>
   </nav>
 
-  <!-- ==================== 1. 编辑式首屏 + 内嵌极速实时地图舞台 ==================== -->
+  <!-- ==================== 1. APPLE KEYNOTE 风格首屏 + 三机钛金属真机陈列 ==================== -->
   <header class="hero" id="top">
+    <div class="hero-glow" aria-hidden="true"></div>
     <div class="container">
-      <div class="hero-copy">
-        <p class="hero-meta">Android 8.0+ · Kotlin &amp; Compose 原生打造 · 零广告免密钥</p>
-        <h1>熟悉的苹果地图，<br class="br-sm" />原生运行在 Android。</h1>
-        <p class="hero-lead">
-          融合 iOS 26 液态玻璃质感、高德超清 Retina 底图、全国 58 城真地铁换乘、本地神经网络真人语音与 Android 16 实时活动。
+      <div class="hero-header">
+        <div class="app-icon-wrap">
+          <img src="images/icon.svg" alt="Atlas Maps 图标" width="76" height="76" />
+        </div>
+        <p class="hero-eyebrow">Atlas Maps · Android 8.0+</p>
+        <h1>熟悉的苹果地图，<br />原生运行在 Android。</h1>
+        <p class="hero-sub">
+          iOS 26 液态玻璃折射、高德超清 Retina 底图、全国 58 城真地铁换乘、端侧 Kokoro 真人神经网络语音与 Android 16 原生实时活动。
         </p>
 
         <div class="hero-actions">
-          <a class="btn-primary js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <a class="btn-download js-dl-primary" href="https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/>
             </svg>
-            <span id="dl-primary-label">高速下载 v1.3.1</span>
+            <span>免费高速下载 v1.3.1</span>
           </a>
-          <a class="btn-secondary" href="#voices">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="6 4 20 12 6 20 6 4"/>
-            </svg>
-            试听真人语音
-          </a>
-        </div>
 
-        <div class="mirror-bar" aria-label="下载节点选择">
-          <span class="mirror-status" id="mirror-status">正在测速国内高速节点 · 支持应用内自动更新</span>
-          <div class="mirror-list">
-            <a class="mirror-link active" data-mirror="0" href="https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk">高速线路 1</a>
-            <a class="mirror-link" data-mirror="1" href="https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk">高速线路 2</a>
-            <a class="mirror-link" data-mirror="2" href="https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk">高速线路 3</a>
-            <a class="mirror-link" data-mirror="3" href="https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk">高速线路 4</a>
-            <a class="mirror-link" data-mirror="4" href="https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk">GitHub 直链</a>
+          <div class="mirror-dropdown" id="mirror-dropdown">
+            <button class="btn-mirror-trigger" id="mirror-toggle" type="button" aria-expanded="false" aria-controls="mirror-menu">
+              <span id="mirror-btn-label">切换下载节点</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <div class="mirror-menu" id="mirror-menu" role="menu">
+              <div class="mirror-menu-title">自动测速国内加速线路 · 31.0 MB</div>
+              <a class="mirror-item active" data-mirror="0" role="menuitem" href="https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk"><span>高速线路 1</span><em class="ms-val">测速中</em></a>
+              <a class="mirror-item" data-mirror="1" role="menuitem" href="https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk"><span>高速线路 2</span><em class="ms-val">测速中</em></a>
+              <a class="mirror-item" data-mirror="2" role="menuitem" href="https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk"><span>高速线路 3</span><em class="ms-val">测速中</em></a>
+              <a class="mirror-item" data-mirror="3" role="menuitem" href="https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk"><span>高速线路 4</span><em class="ms-val">测速中</em></a>
+              <a class="mirror-item" data-mirror="4" role="menuitem" href="https://github.com/cndichengyu/atlas-maps/releases/download/v1.3.1/atlas-maps-v1.3.1.apk"><span>GitHub 官方直链</span><em class="ms-val">海外直连</em></a>
+            </div>
           </div>
         </div>
+
+        <p class="hero-status" id="mirror-status">
+          <i class="dot-live"></i>
+          <span>正在自动优选最快国内节点 · 31.0 MB · 零广告免密钥</span>
+        </p>
       </div>
 
-      <!-- 实时交互地图舞台 -->
-      <div class="map-stage" id="map-preview" data-map-mode="explore">
-        <div class="map-toolbar">
-          <div class="city-tabs" role="tablist" aria-label="切换示例城市">
-            <button class="city-tab active" data-city="shanghai" type="button">上海 · 陆家嘴</button>
-            <button class="city-tab" data-city="beijing" type="button">北京 · 国贸</button>
-            <button class="city-tab" data-city="shenzhen" type="button">深圳 · 湾畔</button>
-            <button class="city-tab" data-city="chengdu" type="button">成都 · 春熙路</button>
-            <button class="city-tab" data-city="hangzhou" type="button">杭州 · 西湖</button>
+      <!-- 三机雕塑感真机陈列 -->
+      <div class="hero-stage">
+        <div class="phone-fan">
+          <div class="device-frame fan-left" data-lightbox="images/transit.png" data-cap="全国 58 城真地铁换乘：官方线路色分段绘制、换乘提示与实时下一班进站倒计时">
+            <img src="images/transit.png" alt="地铁换乘实机界面" />
           </div>
-
-          <div class="layer-switch" role="group" aria-label="切换底图图层">
-            <button class="layer-btn active" data-mode="explore" type="button">探索</button>
-            <button class="layer-btn" data-mode="driving" type="button">路况</button>
-            <button class="layer-btn" data-mode="transit" type="button">地铁</button>
-            <button class="layer-btn" data-mode="satellite" type="button">卫星</button>
+          <div class="device-frame fan-center" data-lightbox="images/home.png" data-cap="探索首页：Retina z=19 超清路网、实时天气 AQI 与 iOS 26 液态玻璃底卡">
+            <img src="images/home.png" alt="探索首页实机界面" />
           </div>
-        </div>
-
-        <div class="map-viewport">
-          <div class="map-loading-bar" id="map-loading-bar" aria-hidden="true"></div>
-          <canvas id="live-map-canvas" aria-label="可拖拽缩放的高德高清实时地图"></canvas>
-
-          <div class="map-route-pill" id="hero-route-mini">
-            <div class="mrp-top">
-              <strong id="mini-dur">27 分钟</strong>
-              <span class="mrp-live" id="mini-live">2号线 下一班约 2 分钟进站</span>
-            </div>
-            <div class="mrp-lines" id="mini-badges"></div>
-            <p class="mrp-sub" id="mini-sub">陆家嘴上车 · 南京东路换乘 · 共 6 站 · ¥4</p>
-          </div>
-
-          <div class="map-zoom-stack" aria-label="地图缩放控制">
-            <button class="mz-btn" id="btn-zoom-in" type="button" aria-label="放大">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
-            </button>
-            <button class="mz-btn" id="btn-zoom-out" type="button" aria-label="缩小">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M5 12h14"/></svg>
-            </button>
-            <button class="mz-btn" id="btn-recenter" type="button" aria-label="重置视角">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="map-statusbar">
-          <span class="coord-readout" id="coord-readout">31.2460° N, 121.4940° E · Z14.3</span>
-          <div class="status-right">
-            <span class="scale-readout">
-              <span id="scale-label">400 米</span>
-              <i class="scale-line"></i>
-            </span>
-            <span class="map-hint">拖拽可平移 · 高德 Retina 瓦片</span>
+          <div class="device-frame fan-right" data-lightbox="images/modes_satellite.png" data-cap="高清卫星模式：航拍影像叠加路网标注与深色熏黑液态玻璃开关">
+            <img src="images/modes_satellite.png" alt="高清卫星实机界面" />
           </div>
         </div>
       </div>
@@ -135,322 +101,324 @@
   </header>
 
   <main>
-    <!-- ==================== 2. 全国 58 城真地铁换乘 ==================== -->
-    <section class="band band-tint" id="transit">
+    <!-- ==================== 2. 无边框 iOS 26 液态玻璃实时地图剧场 ==================== -->
+    <section class="section-theater" id="live-map">
       <div class="container">
-        <div class="split-layout">
-          <div class="split-main">
-            <p class="eyebrow">公共交通</p>
-            <h2>哪一路地铁、下一班几点进站，一目了然。</h2>
-            <p class="section-lead">
-              无需配置高德 Key，App 内置全国 58 城完整轨交路网与真实首末班时刻表，自动规划最优换乘、按官方线路色分段绘制，并实时推算下一班进站倒计时与逐站到站时刻。
-            </p>
+        <div class="section-intro">
+          <p class="eyebrow">实时底图</p>
+          <h2>直接滑，就是手机里的清晰度。</h2>
+          <p class="intro-desc">与 App 同源的高德超清 Retina 瓦片与实时路况图层。自由拖拽、切换五座城市与四种底图模式，零密钥即时响应。</p>
+        </div>
+      </div>
 
-            <div class="seg-tabs" role="tablist" aria-label="切换示例城市路线">
-              <button class="seg-tab active" data-trip="sh" type="button">上海 · 陆家嘴 → 四平路</button>
-              <button class="seg-tab" data-trip="bj" type="button">北京 · 国贸 → 三里屯</button>
-              <button class="seg-tab" data-trip="sz" type="button">深圳 · 深圳北 → 市民中心</button>
+      <div class="theater-shell">
+        <div class="map-theater" id="map-preview" data-map-mode="explore">
+          <div class="map-loading-bar" id="map-loading-bar" aria-hidden="true"></div>
+          <canvas id="live-map-canvas" aria-label="可交互高德高清实时地图"></canvas>
+
+          <!-- 悬浮液态玻璃顶控：城市切换 + 图层分段 -->
+          <div class="map-float-top">
+            <div class="glass-dock city-tabs" role="tablist" aria-label="切换中国主要城市">
+              <button class="city-tab active" data-city="shanghai" type="button">上海</button>
+              <button class="city-tab" data-city="beijing" type="button">北京</button>
+              <button class="city-tab" data-city="shenzhen" type="button">深圳</button>
+              <button class="city-tab" data-city="chengdu" type="button">成都</button>
+              <button class="city-tab" data-city="hangzhou" type="button">杭州</button>
             </div>
 
-            <div class="transit-panel">
-              <div class="transit-head">
-                <div class="transit-metrics">
+            <div class="glass-dock layer-switch" role="group" aria-label="切换地图图层">
+              <button class="layer-btn active" data-mode="explore" type="button">探索</button>
+              <button class="layer-btn" data-mode="driving" type="button">路况</button>
+              <button class="layer-btn" data-mode="transit" type="button">地铁</button>
+              <button class="layer-btn" data-mode="satellite" type="button">卫星</button>
+            </div>
+          </div>
+
+          <!-- 左下角液态玻璃轨交摘要 -->
+          <div class="glass-card map-route-card" id="hero-route-mini">
+            <div class="mrc-top">
+              <strong id="mini-dur">27 分钟</strong>
+              <span class="mrc-live" id="mini-live">2号线 约 2 分钟进站</span>
+            </div>
+            <div class="line-pills" id="mini-badges"></div>
+            <p class="mrc-sub" id="mini-sub">陆家嘴上车 · 南京东路换乘 · 共 6 站 · ¥4</p>
+          </div>
+
+          <!-- 右下角液态玻璃比例尺 + 缩放控制 -->
+          <div class="map-float-br">
+            <div class="glass-pill map-meta-pill">
+              <span id="coord-readout">31.2550° N, 121.4910° E</span>
+              <i class="pill-sep"></i>
+              <span id="scale-label">400 米</span>
+            </div>
+
+            <div class="glass-stack map-zoom-stack" aria-label="缩放控制">
+              <button class="mz-btn" id="btn-zoom-in" type="button" aria-label="放大">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <button class="mz-btn" id="btn-zoom-out" type="button" aria-label="缩小">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>
+              </button>
+              <button class="mz-btn" id="btn-recenter" type="button" aria-label="回到中心">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. APPLE 级明暗节奏非对称 BENTO 展陈 ==================== -->
+    <section class="section-bento" id="features">
+      <div class="container">
+        <div class="section-intro">
+          <p class="eyebrow">核心体验</p>
+          <h2>每一处细节，都为真实出行打磨。</h2>
+        </div>
+
+        <div class="bento-grid">
+
+          <!-- Bento 1 (12 col Dark Cinema): AGSL 液态玻璃 + 卫星与夜间导航 -->
+          <article class="bento-card bento-wide bento-obsidian">
+            <div class="bento-obsidian-glow" aria-hidden="true"></div>
+            <div class="bento-wide-copy">
+              <p class="card-kicker kicker-light">液态玻璃与 GPU 引擎</p>
+              <h3>AGSL 光学折射，<br />白天通透，夜色深邃。</h3>
+              <p class="card-desc desc-light">
+                在 Android 13+ 上以硬件高斯模糊串联实时曲面折射与色散光感；配合 12 线程并发与 GPU 硬件纹理解码，缩放平移 60fps 丝滑无卡顿。
+              </p>
+              <div class="metric-row">
+                <div><strong>z=19</strong><span>高分屏 Retina 瓦片</span></div>
+                <div><strong>~270ms</strong><span>三引擎中文瞬搜</span></div>
+                <div><strong>GPU</strong><span>显存硬件直解</span></div>
+              </div>
+            </div>
+            <div class="bento-wide-devices">
+              <div class="device-frame wide-dev-back" data-lightbox="images/voice_packs.png" data-cap="端侧导航语音与音色中心：Kokoro v1.1 真人神经网络语音引擎">
+                <img src="images/voice_packs.png" alt="深色端侧语音中心" loading="lazy" />
+              </div>
+              <div class="device-frame wide-dev-front" data-lightbox="images/modes_satellite.png" data-cap="高清卫星模式：航拍影像叠加道路标注与深色液态玻璃控件">
+                <img src="images/modes_satellite.png" alt="高清卫星模式" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 2 (7 col Warm Pearl): 58 城真地铁换乘与进站倒计时 -->
+          <article class="bento-card bento-7 bento-pearl" id="transit">
+            <div class="card-head-split">
+              <div>
+                <p class="card-kicker">全国 58 城轨交</p>
+                <h3>哪一路地铁、几点进站，<br />一目了然。</h3>
+              </div>
+              <div class="seg-pills" role="tablist" aria-label="切换示例城市路线">
+                <button class="seg-tab active" data-trip="sh" type="button">上海</button>
+                <button class="seg-tab" data-trip="bj" type="button">北京</button>
+                <button class="seg-tab" data-trip="sz" type="button">深圳</button>
+              </div>
+            </div>
+            <p class="card-desc">
+              无需配置高德 Key，内置 58 城完整轨交路网与首末班时刻，自动规划换乘站、官方线路色段与下一班进站倒计时。
+            </p>
+
+            <div class="metro-widget">
+              <div class="mw-top">
+                <div class="mw-left">
                   <strong id="trip-dur">27 分钟</strong>
-                  <span class="fare-tag" id="trip-fare">¥4</span>
-                  <span class="live-arrival">
-                    <i class="status-dot"></i>
-                    <span id="metro-countdown">2号线 下一班约 2 分钟进站</span>
-                  </span>
+                  <span class="mw-fare" id="trip-fare">¥4</span>
                 </div>
-                <div class="mrp-lines" id="trip-badges"></div>
-                <p class="transit-summary" id="trip-eta">陆家嘴上车 · 南京东路站内换乘 · 共 6 站</p>
+                <span class="mw-live"><i class="dot-live"></i><span id="metro-countdown">2号线 下一班约 2 分钟进站</span></span>
               </div>
+              <div class="line-pills" id="trip-badges"></div>
+              <p class="mw-sub" id="trip-eta">陆家嘴上车 · 南京东路站内换乘 · 共 6 站</p>
 
-              <ol class="station-timeline" id="metro-rail"></ol>
+              <ol class="mw-stops" id="metro-rail"></ol>
+            </div>
+          </article>
+
+          <!-- Bento 3 (5 col Obsidian Midnight): Android 16 原生实时活动 -->
+          <article class="bento-card bento-5 bento-midnight">
+            <div class="bento-mid-copy">
+              <p class="card-kicker kicker-light">Android 16 实时活动</p>
+              <h3>切出地图，<br />转向仍在眼前。</h3>
+              <p class="card-desc desc-light">
+                原生适配 Android 16 状态栏药丸与锁屏分段路况进度条，聊微信或锁屏时也能一键控制语音与路线。
+              </p>
+            </div>
+            <div class="live-showcase">
+              <div class="live-pill-crop" data-lightbox="images/live_pill.png" data-cap="Android 16 状态栏实时活动药丸：切出应用时持续显示转向距离">
+                <img src="images/live_pill.png" alt="Android 16 状态栏实时药丸" loading="lazy" />
+              </div>
+              <div class="live-card-crop" data-lightbox="images/live_activity.png" data-cap="Android 16 原生实时活动卡片：分段路况进度条与锁屏快捷操作">
+                <img src="images/live_activity.png" alt="Android 16 实时活动进度卡片" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 4 (5 col Soft Alabaster): 多路线规划与实时路况 -->
+          <article class="bento-card bento-5 bento-alabaster">
+            <div class="bento-ala-copy">
+              <p class="card-kicker">多路线规划</p>
+              <h3>拥堵与畅通，<br />分色一眼即明。</h3>
+              <p class="card-desc">
+                驾车、步行、骑行与公交自由切换，实时路况彩段叠加气泡时长对比，支持避开高速、收费与多途经点。
+              </p>
+            </div>
+            <div class="bento-ala-phone">
+              <div class="device-frame crop-phone" data-lightbox="images/routes.png" data-cap="驾车多路线规划：实时路况彩段、气泡时长对比与五模式切换">
+                <img src="images/routes.png" alt="多路线规划实机界面" loading="lazy" />
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento 5 (7 col Luxury Dark Spatial-Audio Studio): 端侧 Kokoro v1.1 真人语音 -->
+          <article class="bento-card bento-7 bento-studio" id="voices" data-voice-accent="#3b82f6">
+            <div class="studio-aura" aria-hidden="true"></div>
+            <div class="studio-head">
+              <p class="card-kicker kicker-light">端侧 Kokoro v1.1 神经网络语音</p>
+              <h3>告别机械音，<br />听听真正的端侧真人播报。</h3>
+              <p class="card-desc desc-light">
+                5 款独立真实人类神经网络声纹（绝非人工变调），支持 100% 本地离线流式合成、隧道不断音与 AudioFocus 自动压低背景音乐。点击下方任意角色即刻试听：
+              </p>
             </div>
 
-            <p class="footnote">
-              覆盖北京、上海、广州、深圳、成都、杭州、武汉、南京、重庆、西安、天津、苏州、郑州、长沙、青岛、宁波、香港、台北等 58 城轨交路网，本地缓存 14 天瞬时检索。
-            </p>
-          </div>
+            <div class="voice-grid" id="voice-grid">
+              <button class="voice-tile active" data-voice="xiaoxia" data-accent="#38bdf8" type="button">
+                <span class="vt-name">林知夏</span>
+                <span class="vt-role">温柔知性 · 默认</span>
+              </button>
+              <button class="voice-tile" data-voice="qinghe" data-accent="#34d399" type="button">
+                <span class="vt-name">苏清禾</span>
+                <span class="vt-role">专业领航 · 清晰</span>
+              </button>
+              <button class="voice-tile" data-voice="jingxing" data-accent="#818cf8" type="button">
+                <span class="vt-name">沈景行</span>
+                <span class="vt-role">沉稳护航 · 醇厚男声</span>
+              </button>
+              <button class="voice-tile" data-voice="nuomi" data-accent="#fb923c" type="button">
+                <span class="vt-name">糯米团</span>
+                <span class="vt-role">元气陪伴 · 清甜</span>
+              </button>
+              <button class="voice-tile" data-voice="minimal" data-accent="#22d3ee" type="button">
+                <span class="vt-name">极简清静</span>
+                <span class="vt-role">低打扰 · 核心提示</span>
+              </button>
+              <button class="voice-tile" data-voice="system" data-accent="#94a3b8" type="button">
+                <span class="vt-name">本机系统</span>
+                <span class="vt-role">小爱 / 小艺 / MultiTTS</span>
+              </button>
+            </div>
 
-          <div class="split-visual">
-            <figure class="device-figure" data-lightbox="images/transit.png" data-cap="全国 58 城真地铁换乘：官方线路色分段绘制、换乘提示与实时下一班进站倒计时">
-              <img src="images/transit.png" alt="Atlas Maps 地铁换乘实机截图" loading="lazy" />
-              <figcaption>实机运行画面 · 点击查看大图</figcaption>
-            </figure>
-          </div>
+            <div class="studio-player" id="studio-player">
+              <button class="studio-play-btn" id="studio-play-btn" type="button" aria-label="播放或停止当前人声试听">
+                <svg class="ic-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <svg class="ic-stop" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2.5"/></svg>
+              </button>
+              <div class="studio-track-info">
+                <div class="studio-track-top">
+                  <strong id="studio-title">林知夏 · 温柔知性</strong>
+                  <span class="studio-badge" id="studio-badge">Kokoro 真人声纹</span>
+                </div>
+                <p id="studio-quote">「你好呀，我是林知夏。前方两百米准备左转，进入世纪大道，祝你一路顺风。」</p>
+              </div>
+              <div class="studio-eq" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- ==================== 3. 本地神经网络自然中文语音 ==================== -->
-    <section class="band" id="voices">
-      <div class="container">
-        <div class="section-header-row">
-          <div>
-            <p class="eyebrow">导航语音</p>
-            <h2>本地神经网络真人语音，告别机械播报。</h2>
-          </div>
-          <p class="section-lead">
-            内置 Kokoro v1.1 端侧神经网络语音引擎，全部人声均由真实多说话人模型自然合成，绝非机械变调。支持离线隧道零延迟播报与 Android AudioFocus 自动压低背景音乐。
-          </p>
-        </div>
-
-        <div class="voice-list" id="voice-grid">
-          <div class="voice-row" data-voice="xiaoxia">
-            <button class="voice-play" type="button" aria-label="试听林知夏">
-              <svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              <svg class="ic-stop" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-            </button>
-            <div class="voice-info">
-              <div class="voice-title-line">
-                <strong>林知夏</strong>
-                <span class="voice-role">温柔知性 · 默认推荐</span>
-              </div>
-              <p class="voice-sample">「你好呀，我是林知夏。前方两百米准备左转，进入世纪大道，祝你一路顺风。」</p>
-            </div>
-            <div class="voice-meta">
-              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="voice-engine">神经网络人声</span>
-            </div>
-          </div>
-
-          <div class="voice-row" data-voice="qinghe">
-            <button class="voice-play" type="button" aria-label="试听苏清禾">
-              <svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              <svg class="ic-stop" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-            </button>
-            <div class="voice-info">
-              <div class="voice-title-line">
-                <strong>苏清禾</strong>
-                <span class="voice-role">专业领航 · 干练清晰</span>
-              </div>
-              <p class="voice-sample">「开始导航，全程六点八公里，预计二十三分钟到达。前方三百米请靠右行驶，进入高架匝道。」</p>
-            </div>
-            <div class="voice-meta">
-              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="voice-engine">神经网络人声</span>
-            </div>
-          </div>
-
-          <div class="voice-row" data-voice="jingxing">
-            <button class="voice-play" type="button" aria-label="试听沈景行">
-              <svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              <svg class="ic-stop" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-            </button>
-            <div class="voice-info">
-              <div class="voice-title-line">
-                <strong>沈景行</strong>
-                <span class="voice-role">沉稳护航 · 醇厚男声</span>
-              </div>
-              <p class="voice-sample">「路线已规划好，我是沈景行。稳步出发，沿当前道路直行五百米，我为你全程护航。」</p>
-            </div>
-            <div class="voice-meta">
-              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="voice-engine">神经网络人声</span>
-            </div>
-          </div>
-
-          <div class="voice-row" data-voice="nuomi">
-            <button class="voice-play" type="button" aria-label="试听糯米团">
-              <svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              <svg class="ic-stop" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-            </button>
-            <div class="voice-info">
-              <div class="voice-title-line">
-                <strong>糯米团</strong>
-                <span class="voice-role">元气陪伴 · 清甜轻快</span>
-              </div>
-              <p class="voice-sample">「出发啦！下一班二号线列车大约两分钟后进站，到南京东路记得换乘十号线哦。」</p>
-            </div>
-            <div class="voice-meta">
-              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="voice-engine">神经网络人声</span>
-            </div>
-          </div>
-
-          <div class="voice-row" data-voice="minimal">
-            <button class="voice-play" type="button" aria-label="试听极简清静">
-              <svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              <svg class="ic-stop" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-            </button>
-            <div class="voice-info">
-              <div class="voice-title-line">
-                <strong>极简清静</strong>
-                <span class="voice-role">低打扰 · 仅核心转向</span>
-              </div>
-              <p class="voice-sample">「前方两百米左转，世纪大道。」</p>
-            </div>
-            <div class="voice-meta">
-              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="voice-engine">神经网络人声</span>
-            </div>
-          </div>
-
-          <div class="voice-row" data-voice="system">
-            <button class="voice-play" type="button" aria-label="试听本机系统语音">
-              <svg class="ic-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              <svg class="ic-stop" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
-            </button>
-            <div class="voice-info">
-              <div class="voice-title-line">
-                <strong>本机系统语音</strong>
-                <span class="voice-role">免额外下载 · 调用小爱 / 小艺 / MultiTTS</span>
-              </div>
-              <p class="voice-sample">「已切换为本机离线语音播报，前方两百米右转进入主干道。」</p>
-            </div>
-            <div class="voice-meta">
-              <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="voice-engine">系统 TTS</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 4. 实机界面画廊 ==================== -->
-    <section class="band band-tint" id="gallery">
+    <!-- ==================== 4. 钛金属真机实拍画廊 ==================== -->
+    <section class="section-gallery" id="gallery">
       <div class="container">
         <div class="gallery-head">
           <div>
-            <p class="eyebrow">界面细节</p>
+            <p class="eyebrow">实机界面</p>
             <h2>全部截取自 Android 16 真机。</h2>
           </div>
-          <div class="gallery-arrows" aria-label="滑动翻页">
-            <button class="gal-arrow" id="gal-prev" type="button" aria-label="上一张">
+          <div class="gallery-arrows" aria-label="左右滑动">
+            <button class="gal-arrow" id="gal-prev" type="button" aria-label="向左滑动">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
             </button>
-            <button class="gal-arrow" id="gal-next" type="button" aria-label="下一张">
+            <button class="gal-arrow" id="gal-next" type="button" aria-label="向右滑动">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </button>
           </div>
         </div>
+      </div>
 
+      <div class="gallery-viewport">
         <div class="gallery-strip" id="gallery-strip">
           <figure class="shot" data-lightbox="images/home.png" data-cap="探索首页：Retina z=19 超清路网、实时天气 AQI 与液态玻璃底卡">
-            <img src="images/home.png" alt="探索首页" loading="lazy" />
-            <figcaption>
-              <strong>探索首页</strong>
-              <span>Retina 高清瓦片与实时天气卡片</span>
-            </figcaption>
+            <div class="device-frame shot-device"><img src="images/home.png" alt="探索首页" loading="lazy" /></div>
+            <figcaption><strong>探索首页</strong><span>超清路网与液态玻璃底卡</span></figcaption>
           </figure>
 
-          <figure class="shot" data-lightbox="images/modes_satellite.png" data-cap="高清卫星模式：航拍影像叠加道路标注与深色液态玻璃控件">
-            <img src="images/modes_satellite.png" alt="高清卫星模式" loading="lazy" />
-            <figcaption>
-              <strong>高清卫星</strong>
-              <span>航拍影像叠加路网标注与深色玻璃</span>
-            </figcaption>
+          <figure class="shot" data-lightbox="images/modes_satellite.png" data-cap="高清卫星模式：航拍影像叠加路网标注与深色熏黑液态玻璃开关">
+            <div class="device-frame shot-device"><img src="images/modes_satellite.png" alt="高清卫星" loading="lazy" /></div>
+            <figcaption><strong>高清卫星</strong><span>航拍影像与深色模式联动</span></figcaption>
           </figure>
 
-          <figure class="shot" data-lightbox="images/routes.png" data-cap="驾车多路线规划：实时路况彩段、气泡耗时对比与五模式切换">
-            <img src="images/routes.png" alt="驾车多路线规划" loading="lazy" />
-            <figcaption>
-              <strong>多路线规划</strong>
-              <span>路况分段着色与气泡时长对比</span>
-            </figcaption>
+          <figure class="shot" data-lightbox="images/routes.png" data-cap="驾车多路线规划：实时路况彩段、气泡时长对比与五模式切换">
+            <div class="device-frame shot-device"><img src="images/routes.png" alt="驾车规划" loading="lazy" /></div>
+            <figcaption><strong>多路线规划</strong><span>实时路况彩段与气泡对比</span></figcaption>
           </figure>
 
-          <figure class="shot" data-lightbox="images/transit.png" data-cap="全国 58 城真地铁换乘：官方线路色段、换乘站与下一班倒计时">
-            <img src="images/transit.png" alt="地铁换乘" loading="lazy" />
-            <figcaption>
-              <strong>地铁换乘</strong>
-              <span>官方线路色与下一班进站倒计时</span>
-            </figcaption>
+          <figure class="shot" data-lightbox="images/transit.png" data-cap="全国 58 城真地铁换乘：官方线路色段、换乘站与下一班进站倒计时">
+            <div class="device-frame shot-device"><img src="images/transit.png" alt="地铁换乘" loading="lazy" /></div>
+            <figcaption><strong>真地铁换乘</strong><span>官方色段与进站倒计时</span></figcaption>
           </figure>
 
-          <figure class="shot" data-lightbox="images/voice_packs.png" data-cap="导航语音与音色中心：本地神经网络多音色试听与离线管理">
-            <img src="images/voice_packs.png" alt="导航语音中心" loading="lazy" />
-            <figcaption>
-              <strong>语音中心</strong>
-              <span>多款真人音色随时试听与切换</span>
-            </figcaption>
+          <figure class="shot" data-lightbox="images/voice_packs.png" data-cap="导航语音与音色中心：端侧 Kokoro v1.1 真人神经网络语音引擎管理与试听">
+            <div class="device-frame shot-device"><img src="images/voice_packs.png" alt="语音中心" loading="lazy" /></div>
+            <figcaption><strong>端侧语音中心</strong><span>Kokoro 真人声纹离线合成</span></figcaption>
           </figure>
 
           <figure class="shot" data-lightbox="images/nav_driving.png" data-cap="逐向语音导航：熏黑液态玻璃转向横幅、次级车道指引与实时路况">
-            <img src="images/nav_driving.png" alt="逐向导航" loading="lazy" />
-            <figcaption>
-              <strong>逐向领航</strong>
-              <span>深色玻璃转向横幅与精准路口播报</span>
-            </figcaption>
+            <div class="device-frame shot-device"><img src="images/nav_driving.png" alt="逐向导航" loading="lazy" /></div>
+            <figcaption><strong>逐向领航</strong><span>熏黑玻璃横幅与精准播报</span></figcaption>
           </figure>
 
-          <figure class="shot" data-lightbox="images/live_activity.png" data-cap="Android 16 原生实时活动卡片：分段路况进度条与锁屏快捷操作">
-            <img src="images/live_activity.png" alt="Android 16 实时活动" loading="lazy" />
-            <figcaption>
-              <strong>Android 16 实时活动</strong>
-              <span>锁屏原生分段路况与路线进度条</span>
-            </figcaption>
+          <figure class="shot" data-lightbox="images/live_activity.png" data-cap="Android 16 原生实时活动卡片：分段路况进度条与锁屏快捷控制">
+            <div class="device-frame shot-device"><img src="images/live_activity.png" alt="实时活动" loading="lazy" /></div>
+            <figcaption><strong>实时活动卡片</strong><span>锁屏分段路况与路线进度</span></figcaption>
           </figure>
 
-          <figure class="shot" data-lightbox="images/live_pill.png" data-cap="状态栏实时活动药丸：切出地图后仍实时显示距离与下一转向">
-            <img src="images/live_pill.png" alt="状态栏实时药丸" loading="lazy" />
-            <figcaption>
-              <strong>状态栏实时药丸</strong>
-              <span>切换应用时持续追踪转向与倒计时</span>
-            </figcaption>
+          <figure class="shot" data-lightbox="images/live_pill.png" data-cap="状态栏实时活动药丸：切出地图后持续显示转向距离与指引">
+            <div class="device-frame shot-device"><img src="images/live_pill.png" alt="状态栏药丸" loading="lazy" /></div>
+            <figcaption><strong>状态栏药丸</strong><span>切出应用仍实时指引转向</span></figcaption>
           </figure>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 5. 架构参数与赞赏支持 ==================== -->
-    <section class="band" id="support">
+    <!-- ==================== 5. 赞赏支持（微信首选） ==================== -->
+    <section class="section-support" id="support">
       <div class="container">
-        <div class="spec-grid" aria-label="技术特性一览">
-          <div class="spec-item">
-            <span class="spec-k">底图引擎</span>
-            <strong class="spec-v">Retina z=19 · GPU 硬件解码</strong>
-            <p>三级并发流水线，直接解码为 GPU 显存纹理，缩放平移不掉帧。</p>
-          </div>
-          <div class="spec-item">
-            <span class="spec-k">极速搜索</span>
-            <strong class="spec-v">三引擎并发 · 本地地铁 0ms</strong>
-            <p>本地 58 城轨交索引配合 ArcGIS、Photon 与 Nominatim 并行流式返回。</p>
-          </div>
-          <div class="spec-item">
-            <span class="spec-k">端侧人声</span>
-            <strong class="spec-v">Kokoro v1.1 本地神经网络</strong>
-            <p>多说话人端侧自然合成，无机械变调，隧道与弱网同样流畅清晰。</p>
-          </div>
-          <div class="spec-item">
-            <span class="spec-k">系统集成</span>
-            <strong class="spec-v">Android 16 原生实时活动</strong>
-            <p>支持 ProgressStyle 锁屏进度条、状态栏药丸与自由更换个人头像。</p>
-          </div>
-          <div class="spec-item">
-            <span class="spec-k">隐私与纯净</span>
-            <strong class="spec-v">零 GMS · 零广告 · 免密钥</strong>
-            <p>不追踪位置隐私，无开屏与信息流广告，开箱即用亦可自填高德 Key。</p>
-          </div>
-          <div class="spec-item">
-            <span class="spec-k">系统要求</span>
-            <strong class="spec-v">Android 8.0 及以上</strong>
-            <p>纯 Kotlin &amp; Jetpack Compose 原生构建，支持应用内多线程高速更新。</p>
-          </div>
-        </div>
-
-        <div class="support-card">
+        <div class="support-bento">
           <div class="support-copy">
-            <p class="eyebrow">独立开发</p>
-            <h2>支持项目持续更新</h2>
-            <p class="section-lead">
-              地图 · Atlas Maps 由个人利用业余时间独立开发与长期维护，无广告且持续跟进 Android 16 新特性、液态玻璃动效与国内轨交体验。如果它让你的日常出行顺手舒心，欢迎请作者喝杯咖啡。
+            <p class="eyebrow">独立开发 · 免费无广告</p>
+            <h2>支持项目走得更远。</h2>
+            <p class="intro-desc">
+              地图 · Atlas Maps 由个人独立开发并长期维护，零广告、零 GMS、不追踪位置隐私，持续跟进 Android 16 实时活动、液态玻璃动效与全国轨交体验。如果它让你的日常出行顺手舒心，欢迎请作者喝杯咖啡。
             </p>
             <div class="pay-seg" role="tablist" aria-label="选择赞赏方式">
               <button class="pay-tab active" data-pay="wechat" type="button">微信赞赏（首选）</button>
               <button class="pay-tab" data-pay="alipay" type="button">支付宝赞赏</button>
             </div>
-            <p class="pay-note" id="pay-note">打开微信「扫一扫」即可赞赏，感谢你的每一份支持。</p>
+            <p class="pay-note" id="pay-note">打开微信「扫一扫」即可支持，感谢每一份鼓励。</p>
           </div>
 
-          <div class="qr-card" id="qr-panel" data-pay="wechat">
-            <span class="qr-label" id="qr-title">微信赞赏 · 推荐首选</span>
-            <div class="qr-frame">
-              <img id="qr-img" src="images/qr_wechat.png" alt="微信收款码" width="200" height="200" />
+          <div class="qr-stage" id="qr-panel" data-pay="wechat">
+            <div class="qr-card">
+              <div class="qr-badge" id="qr-title">微信赞赏 · 首选</div>
+              <div class="qr-img-box">
+                <img id="qr-img" src="images/qr_wechat.png" alt="微信收款码" width="196" height="196" />
+              </div>
+              <span class="qr-hint" id="qr-hint">打开微信「扫一扫」</span>
             </div>
-            <span class="qr-sub" id="qr-hint">打开微信「扫一扫」</span>
           </div>
         </div>
       </div>
@@ -463,7 +431,7 @@
         <strong>地图 · Atlas Maps</strong>
         <span>v1.3.1</span>
         <span class="sep">·</span>
-        <a href="https://github.com/cndichengyu/atlas-maps/releases" target="_blank" rel="noopener">历史版本</a>
+        <a href="https://github.com/cndichengyu/atlas-maps/releases" target="_blank" rel="noopener">全部版本</a>
         <span class="sep">·</span>
         <a href="version.json" target="_blank" rel="noopener">version.json</a>
       </div>
@@ -477,8 +445,8 @@
     </div>
   </footer>
 
-  <!-- 截图预览灯箱 -->
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="截图放大预览">
+  <!-- 真机大图预览灯箱 -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="实机大图预览">
     <button class="lb-close" id="lb-close" type="button" aria-label="关闭预览">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
     </button>
@@ -486,6 +454,6 @@
     <p id="lb-cap"></p>
   </div>
 
-  <script src="app.js?v=1.3.1"></script>
+  <script src="app.js?v=1.3.2"></script>
 </body>
 </html>
