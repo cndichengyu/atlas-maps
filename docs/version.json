@@ -1,16 +1,16 @@
 {
-  "versionCode": 3,
-  "versionName": "1.1.1",
-  "title": "v1.1.1 · Retina 超清高分地图图层与公共交通徽标/站点精准修复",
-  "notes": "• 地图图层清晰度全面升级：切换高德移动端高清 Retina 瓦片（支持缩放至 z=19），引入高分屏自适应 DPI 层级算法与 FilterQuality.High 双三次重采样，彻底消除高分屏底图与卫星图拉伸发糊问题，同时将瓦片缓存升级至新目录并自动清理旧模糊缓存\n• 优化瓦片视口包围盒与并发加载：按旋转角精确计算可见区域（零旋转减少约 3 倍无效离屏瓦片请求），网络池提升至 12 线程、显存 LRU 扩至 720 块\n• 修复公共交通导航徽标混淆：移除易令人疑惑的蓝色「M」与单字绿色「公」，地铁/城轨/公交/轮渡全面区分专属矢量图标与清晰中文徽标（如「地铁」「9号线」「公交」「71路」），同步修正公交路线下误显示「地铁每隔 X 分钟出发」与非标准命名地铁线误变绿的问题\n• 精准匹配真实轨交/公交站点：免密钥公交规划改用 OSM railway:station / highway:bus_stop 空间反查，不再误匹配名称含「地铁站店」的酒店或商铺",
-  "apkUrl": "https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.1/atlas-maps-v1.1.1.apk",
-  "apkSize": 13432051,
-  "releaseUrl": "https://github.com/cndichengyu/atlas-maps/releases/tag/v1.1.1",
+  "versionCode": 4,
+  "versionName": "1.2.0",
+  "title": "v1.2.0 · 三引擎极速中文瞬搜、全国 58 城真地铁换乘与实时进站倒计时",
+  "notes": "• 搜索响应速度与中文地名覆盖全面跃升：防抖降至 110ms、输入过程不闪白；新增本地 0ms 地铁站/收藏/缓存瞬搜，并改用 ArcGIS 中文商铺地标 + Photon + OSM 三引擎并发竞速流式返回（最快约 270ms 出结果，全面覆盖商圈、餐馆、地标、小区与街道）\n• 全国 58 城真实地铁路网与多换乘规划（免密钥开箱即用）：内置北京、上海、广州、深圳、成都、杭州、武汉、南京、重庆、西安等 58 城轨交路网与 14 天磁盘缓存，直接规划真实具体线路（如「地铁2号线 → 南京东路换乘 → 地铁10号线」），并在地图按每条线路官方颜色分段绘制与标注换乘站\n• 高德/百度同款「下一班车倒计时 + 下一站预计到达」：读取各站真实首末班车时刻表并结合高峰/平峰/夜间间隔，实时跳动显示「下一班即将进站 / 约 X 分钟后进站 · 后续 X 分钟」、下一站预计到达时刻与可展开完整途经站点时间轴；地点详情与 Android 16 导航实时活动同步呈现真实线路与进站倒计时",
+  "apkUrl": "https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk",
+  "apkSize": 13448435,
+  "releaseUrl": "https://github.com/cndichengyu/atlas-maps/releases/tag/v1.2.0",
   "mirrors": [
-    "https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.1/atlas-maps-v1.1.1.apk",
-    "https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.1/atlas-maps-v1.1.1.apk",
-    "https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.1/atlas-maps-v1.1.1.apk",
-    "https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.1/atlas-maps-v1.1.1.apk",
-    "https://hk.gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.1.1/atlas-maps-v1.1.1.apk"
+    "https://gh-proxy.org/https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk",
+    "https://gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk",
+    "https://gh.ddlc.top/https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk",
+    "https://git.yylx.win/https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk",
+    "https://hk.gh-proxy.com/https://github.com/cndichengyu/atlas-maps/releases/download/v1.2.0/atlas-maps-v1.2.0.apk"
   ]
 }
